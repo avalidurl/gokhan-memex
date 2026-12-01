@@ -109,7 +109,7 @@ const newest = rows.reduce((a, r) => (r.date > a ? r.date : a), '')
       </tbody>
     </table>
   </div>
-  <p class="cr-note">Vol is lifetime DEX USD on Dune-indexed chains (snapshot 2026-08-26). Robinhood, Elysium, Arc and Canton are not indexed, so those cells read —. Rows added after the snapshot read — too. Click a column head to sort.</p>
+  <p class="cr-note">Vol is lifetime DEX USD. Clanker tokens minted after 9 November 2026 were priced from Uniswap v4 swap logs on 1 December 2026, at that day’s quote (ETH $1,686.52, USDC $1.00). A dash is a zero read. Rows through 9 November 2026 keep the Dune dex.trades snapshot of 26 August 2026. Robinhood, Elysium, Arc and Canton sit outside that snapshot, so those older cells read —. Click a column head to sort.</p>
 </details>
 
 <script>

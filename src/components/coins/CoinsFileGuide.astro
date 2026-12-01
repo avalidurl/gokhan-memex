@@ -25,14 +25,14 @@ const newest = rows.reduce((a, r) => (r.date > a ? r.date : a), '')
       The “By” column is the watched wallet that launched the coin. Click the count to show only that wallet’s rows.
       Click a column head to sort.
       “Check a wallet” looks up any address in your browser and marks tokens that appear in this register.
-      Volume is lifetime DEX USD. A dash means the chain is not in the snapshot, or the row was added after it.
+      Volume is lifetime DEX USD. A dash is a zero read. Tokens minted after 9 November 2026 were priced on 1 December 2026. Older rows keep the 26 August 2026 snapshot.
     </p>
 
     <h2 id="where-the-figures-come-from">Where the figures come from</h2>
     <p>
       The issuances are a static register in the site source (<code>src/data/coins.json</code>), last extended through {newest}.
       Opening the page does not fetch a live market API for the list.
-      Volume is a Dune <code>dex.trades</code> snapshot dated 2026-08-26; Robinhood, Elysium, Arc and Canton are not indexed, so those cells read —.
+      Rows through 9 November 2026 use a Dune <code>dex.trades</code> snapshot dated 2026-08-26. Robinhood, Elysium, Arc and Canton sit outside that snapshot, so those older cells read —. Clanker tokens minted after 9 November were priced from Uniswap v4 swap logs on 1 December 2026.
       Updating the register means editing that file and redeploying the site.
       The wallet check is the exception: it queries public Blockscout explorers (Base, Robinhood Chain, Ethereum, Unichain) and Solana’s public RPC in your browser, and nothing is stored.
     </p>
