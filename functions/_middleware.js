@@ -4,9 +4,9 @@
  * pass through, including the product API proxies.
  */
 import { sanitizeQuote, decodeEntities, rewriteHead } from './lib/quote-card.js'
+import { API_HOST, routeRail } from '../pages-lib/api-rails.js'
 
 const STATIC_EXT = /\.(png|jpe?g|webp|gif|svg|js|css|woff2?|ttf|otf|ico|xml|txt|json|map|wasm|pdf|mp4|webm|md)$/i
-const API_HOST = 'api.gokhanturhan.com'
 const API_PASS = new Set(['/fonts.css', '/favicon.svg', '/favicon.ico', '/register-boot.js', '/.well-known/api-catalog', '/mcp'])
 const DISCOVERY_LINK = [
   '</.well-known/api-catalog>; rel="api-catalog"',
@@ -33,61 +33,6 @@ function withDiscovery(response, url) {
   headers.set('link', DISCOVERY_LINK)
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers })
 }
-const RAIL_HEADERS = [
-  'accept', 'accept-language', 'content-type', 'cookie', 'user-agent',
-  'authorization', 'payment-signature', 'x-payment',
-  'upgrade', 'connection', 'sec-websocket-key', 'sec-websocket-version',
-  'sec-websocket-protocol', 'sec-websocket-extensions',
-]
-// Live workers keep the payable resource URL. A proxied 402 is passed through
-// unchanged: rewriting it would break the signature inside the challenge.
-const RAILS = [
-  ['/curb', 'curb.numetal.xyz', /^\/(v1|health|mcp|skill\.md|openapi\.json|llms\.txt|llms-full\.txt|\.well-known)(\/|$)/],
-  ['/ishtar', 'api.ishtar.numetal.xyz', /^\/(api|health|mcp|skill|openapi\.json|llms\.txt|llms-full\.txt|\.well-known)(\/|$)/],
-  ['/plaintext', 'plaintext.numetal.xyz', /^\/(api|health|mcp|feed\.xml)(\/|$)/],
-  // Public numetal.xyz/fees/data is a bulk redirect. The site already reaches
-  // the fee JSON through the NUMETAL service binding. Use that same binding.
-  ['/numetal', 'numetal.xyz', /^\/(fees\/data|fees\/events|api)(\/|$)/, 'NUMETAL'],
-  ['/status', 'status.numetal.xyz', /^\/(health|status\.json|api)(\/|$)/],
-]
-
-function matchRail(pathname) {
-  for (const [prefix, host, api, service] of RAILS) {
-    if (pathname !== prefix && !pathname.startsWith(`${prefix}/`)) continue
-    const rest = pathname.slice(prefix.length) || '/'
-    if (api.test(rest)) return { host, rest, service }
-  }
-  return null
-}
-
-async function proxyRail(request, env, { host, rest, service }) {
-  const url = new URL(request.url)
-  let path = rest || '/'
-  if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1)
-  const upstream = `https://${host}${path}${url.search}`
-  const fwd = new Headers()
-  for (const k of RAIL_HEADERS) {
-    const v = request.headers.get(k)
-    if (v) fwd.set(k, v)
-  }
-  fwd.set('Origin', `https://${host}`)
-  const init = { method: request.method, headers: fwd, redirect: 'manual', cache: 'no-store' }
-  if (!['GET', 'HEAD'].includes(request.method)) init.body = await request.arrayBuffer()
-  let res
-  try {
-    const binding = service && env && env[service]
-    res = binding ? await binding.fetch(new Request(upstream, init)) : await fetch(upstream, init)
-  } catch (e) {
-    return Response.json({ error: `The service at ${host} did not answer.` }, { status: 504, headers: { 'cache-control': 'no-store' } })
-  }
-  const headers = new Headers(res.headers)
-  for (const k of ['content-length', 'content-encoding', 'transfer-encoding', 'alt-svc', 'report-to', 'nel', 'strict-transport-security']) headers.delete(k)
-  headers.set('cache-control', 'no-store')
-  headers.set('cdn-cache-control', 'no-store')
-  headers.set('cloudflare-cdn-cache-control', 'no-store')
-  return new Response(res.body, { status: res.status, headers })
-}
-
 export async function onRequest(context) {
   const url = new URL(context.request.url)
   // These product routes were removed. A stale Pages CDN object can still
@@ -123,8 +68,8 @@ export async function onRequest(context) {
   // from the worker that still signs the 402. ASSETS.fetch does not re-enter
   // Pages Functions, so this proxy is the rail.
   if (url.hostname === API_HOST && !API_PASS.has(url.pathname)) {
-    const rail = matchRail(url.pathname)
-    if (rail) return proxyRail(context.request, context.env, rail)
+    const railed = await routeRail(context.request, context.env)
+    if (railed) return railed
     const onCatalog = url.pathname === '/api' || url.pathname.startsWith('/api/')
     if (!onCatalog) {
       const dest = new URL(context.request.url)

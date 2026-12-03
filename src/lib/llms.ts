@@ -61,6 +61,7 @@ function core(): string[] {
     '',
     '## APIs',
     '',
+    `- [Remote MCP](https://api.gokhanturhan.com/mcp): read-only MCP over Streamable HTTP, no auth, no payment. Site tools (journal, CV, products, links, publishing, pages) and estate tools (API catalog, health, status, Numetal fees, plaintext board, Ishtar public data, CURB offers). Server card: https://api.gokhanturhan.com/.well-known/mcp.json. Setup: ${SITE}/agents/#mcp`,
     `- [API index](https://api.gokhanturhan.com/): five live rails first (/ishtar, /curb, /plaintext, /numetal, /status), then the former-domain archive (numetal.xyz, gokhan.vc). Purpose tags: reading, publishing, payments, identity, agents, status, files. Protocol tags: x402, mpp, mcp, openapi, rss, skill, hmac. The index pages do not take a payment. A 402 on a rail is the worker's challenge. Ishtar's challenge names api.gokhanturhan.com. CURB challenges still name their worker hosts. Register: https://api.gokhanturhan.com/apis.json`,
     ...apis.filter((a) => a.rail).map((a) => `- [${a.name}](https://api.gokhanturhan.com${a.rail}): published call prefix; docs at https://api.gokhanturhan.com/${a.slug}/; ${a.tags.join(', ')}; ${a.protocols.length ? a.protocols.join(', ') : 'no protocol tag'}; ${a.status}`),
     ...apis.filter((a) => !a.rail).map((a) => `- [${a.name}](https://api.gokhanturhan.com/${a.slug}/): ${a.domain}; ${a.tags.join(', ')}; ${a.protocols.length ? a.protocols.join(', ') : 'no protocol tag'}; ${a.status}`),

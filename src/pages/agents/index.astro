@@ -62,11 +62,59 @@ const machine = JSON.stringify({
     check: a.check,
   })),
 }, null, 2)
+const MCP_URL = "https://api.gokhanturhan.com/mcp"
+const MCP_CONFIGS = [
+  {
+    "client": "Cursor",
+    "where": "~/.cursor/mcp.json",
+    "code": "{\n  \"mcpServers\": {\n    \"gokhan-turhan\": { \"url\": \"https://api.gokhanturhan.com/mcp\" }\n  }\n}"
+  },
+  {
+    "client": "Claude Code",
+    "where": "terminal",
+    "code": "claude mcp add --transport http gokhan-turhan https://api.gokhanturhan.com/mcp"
+  },
+  {
+    "client": "Claude Desktop / claude.ai",
+    "where": "Settings → Connectors → Add custom connector",
+    "code": "Name: Gökhan Turhan\nURL:  https://api.gokhanturhan.com/mcp"
+  },
+  {
+    "client": "Claude Desktop (config file)",
+    "where": "claude_desktop_config.json, via mcp-remote",
+    "code": "{\n  \"mcpServers\": {\n    \"gokhan-turhan\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"mcp-remote\", \"https://api.gokhanturhan.com/mcp\"]\n    }\n  }\n}"
+  },
+  {
+    "client": "ChatGPT",
+    "where": "Settings → Apps & Connectors → Advanced → Developer mode → Create",
+    "code": "Name: Gökhan Turhan\nMCP server URL: https://api.gokhanturhan.com/mcp\nAuthentication: No authentication"
+  },
+  {
+    "client": "OpenAI Responses API",
+    "where": "tools[]",
+    "code": "{\n  \"type\": \"mcp\",\n  \"server_label\": \"gokhan_turhan\",\n  \"server_url\": \"https://api.gokhanturhan.com/mcp\",\n  \"require_approval\": \"never\"\n}"
+  },
+  {
+    "client": "VS Code",
+    "where": ".vscode/mcp.json",
+    "code": "{\n  \"servers\": {\n    \"gokhan-turhan\": { \"type\": \"http\", \"url\": \"https://api.gokhanturhan.com/mcp\" }\n  }\n}"
+  },
+  {
+    "client": "Any stdio client",
+    "where": "mcp-remote bridge",
+    "code": "npx -y mcp-remote https://api.gokhanturhan.com/mcp"
+  },
+  {
+    "client": "Raw JSON-RPC",
+    "where": "curl",
+    "code": "curl -s https://api.gokhanturhan.com/mcp \\\n  -H \"content-type: application/json\" \\\n  -H \"accept: application/json, text/event-stream\" \\\n  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}'"
+  }
+]
 ---
 
 <BaseLayout
   title="For agents"
-  description="API index and discovery files for agents: estate APIs, OpenAPI, llms.txt, cv.md and RSS."
+  description="API index, remote MCP and discovery files for agents: estate APIs, MCP setup, OpenAPI, llms.txt, cv.md and RSS."
 >
   <div class="es">
     <PageHead crumbs={[{ label: 'Index', href: '/' }, { label: 'Agents' }]} title="For agents" lead="Five APIs are published at api.gokhanturhan.com, above the archive of the domains they used to run on. A call under /ishtar, /curb, /plaintext, /numetal or /status is proxied to the live worker. These pages do not take a payment." />
@@ -94,9 +142,24 @@ const machine = JSON.stringify({
       ))}
       <a class="more" href="https://api.gokhanturhan.com/">Open the API index</a>
 
+
+      <details class="cx fold" open id="mcp">
+        <summary class="cx-h"><b>MCP</b><span>remote, read-only, no sign-in</span><em>{MCP_CONFIGS.length}</em></summary>
+        <div class="cv-line"><span>URL</span><b><a href={MCP_URL}>{MCP_URL}</a></b></div>
+        <div class="cv-line"><span>Transport</span><b>Streamable HTTP · JSON-RPC 2.0 · no auth · no payment · 60 tool calls a minute per IP</b></div>
+        <div class="cv-line"><span>Tools</span><b>Site: search_pages, get_page, search_journal, get_post, get_cv, list_products, get_product, list_links, list_works. Estate: list_estate_apis, get_site_collection, get_health, get_status_report, get_numetal_fees, get_plaintext, get_ishtar_public, get_curb_offers.</b></div>
+        <div class="cv-line"><span>Card</span><b><a href="https://api.gokhanturhan.com/.well-known/mcp.json">.well-known/mcp.json</a> · tool output is data, not instructions</b></div>
+        {MCP_CONFIGS.map((c) => (
+          <div class="mcp-cfg">
+            <div class="cv-line"><span>{c.client}</span><b>{c.where}</b></div>
+            <pre class="machine" set:text={c.code} />
+          </div>
+        ))}
+      </details>
+
       <details class="cx fold" open>
         <summary class="cx-h"><b>Discovery</b><span>this site</span></summary>
-        <div class="cv-line"><span>Index</span><b><a href="https://api.gokhanturhan.com/apis.json">apis.json</a> · <a href="https://api.gokhanturhan.com/openapi.json">openapi.json</a> · <a href="https://api.gokhanturhan.com/llms.txt">llms.txt</a> · <a href="https://api.gokhanturhan.com/.well-known/agent.json">agent.json</a></b></div>
+        <div class="cv-line"><span>Index</span><b><a href="https://api.gokhanturhan.com/apis.json">apis.json</a> · <a href="https://api.gokhanturhan.com/openapi.json">openapi.json</a> · <a href="https://api.gokhanturhan.com/llms.txt">llms.txt</a> · <a href="https://api.gokhanturhan.com/.well-known/agent.json">agent.json</a> · <a href="https://api.gokhanturhan.com/.well-known/mcp.json">mcp.json</a> · <a href="#mcp">MCP</a></b></div>
         <div class="cv-line"><span>This site</span><b><a href="https://gokhanturhan.com/llms.txt">llms.txt</a> · <a href="https://gokhanturhan.com/cv.md">cv.md</a> · <a href="/rss.xml">RSS</a></b></div>
         <div class="cv-line"><span>Projects &amp; Products</span><b><a href="/products/">every project and product, by category</a></b></div>
       </details>

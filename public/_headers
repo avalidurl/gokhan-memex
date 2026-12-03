@@ -114,6 +114,16 @@
   Cache-Control: public, max-age=300
 
 
+/.well-known/mcp.json
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/api/.well-known/mcp.json
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
 /.well-known/gpc.json
   Content-Type: application/json
   Access-Control-Allow-Origin: *

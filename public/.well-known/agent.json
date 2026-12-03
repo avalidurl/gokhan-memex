@@ -4,11 +4,18 @@
   "url": "https://gokhanturhan.com/",
   "contact": "mailto:contact@gokhan.vc",
   "website": "https://gokhanturhan.com/",
-  "checked": "2026-11-14",
+  "checked": "2026-12-03",
   "api_index": "https://api.gokhanturhan.com/apis.json",
   "llms": "https://api.gokhanturhan.com/llms.txt",
   "site_llms": "https://gokhanturhan.com/llms.txt",
   "openapi": "https://api.gokhanturhan.com/openapi.json",
   "journal": "https://gokhanturhan.com/journal/",
-  "rss": "https://gokhanturhan.com/rss.xml"
+  "rss": "https://gokhanturhan.com/rss.xml",
+  "mcp": {
+    "url": "https://api.gokhanturhan.com/mcp",
+    "transport": "streamable-http",
+    "auth": "none",
+    "server_card": "https://api.gokhanturhan.com/.well-known/mcp.json",
+    "setup": "https://gokhanturhan.com/agents/#mcp"
+  }
 }

@@ -1,7 +1,17 @@
 /**
- * Read-only MCP for the public site. Cloudflare's WebMCP pack posts JSON-RPC here.
- * Data comes from the site JSON already on ASSETS. No writes, no payments.
+ * Read-only MCP (Streamable HTTP, JSON responses) for gokhanturhan.com and
+ * api.gokhanturhan.com. Site tools read the site JSON on ASSETS. Estate tools
+ * come from pages-lib/estate-mcp-core.js (shared with the local stdio plugin)
+ * and read fixed api.gokhanturhan.com paths through pages-lib/api-rails.js.
+ * No writes, no payments, no auth.
  */
+import { listEstateTools, callEstateTool, createRateLimiter, DATA_NOT_INSTRUCTIONS } from "../pages-lib/estate-mcp-core.js"
+import { fetchApiPath } from "../pages-lib/api-rails.js"
+
+const SERVER_VERSION = "2"
+const CALLS_PER_MINUTE_PER_IP = 60
+const rateLimit = createRateLimiter(CALLS_PER_MINUTE_PER_IP)
+const ALLOW_HEADERS = "content-type, accept, mcp-protocol-version, mcp-session-id, last-event-id"
 const SITE = "https://gokhanturhan.com"
 const TEXT_CAP = 60000
 const STRUCT_CAP = 60000
@@ -108,8 +118,9 @@ function json(body, status = 200, extra = {}) {
     "content-type": "application/json; charset=utf-8",
     "access-control-allow-origin": "*",
     "access-control-allow-methods": "GET, POST, OPTIONS",
-    "access-control-allow-headers": "content-type, accept, mcp-protocol-version",
-    "cache-control": "public, max-age=60",
+    "access-control-allow-headers": ALLOW_HEADERS,
+    "access-control-expose-headers": "mcp-session-id, mcp-protocol-version",
+    "cache-control": "no-store",
     "x-content-type-options": "nosniff",
     ...extra,
   }
@@ -294,34 +305,89 @@ async function callTool(env, name, args) {
   return null
 }
 
-function answer(id, result) {
-  return json({ jsonrpc: "2.0", id, result })
+function rpcResult(id, result) {
+  return { jsonrpc: "2.0", id, result }
+}
+
+function rpcError(id, code, message) {
+  return { jsonrpc: "2.0", id: id ?? null, error: { code, message } }
 }
 
 function fail(id, code, message, status = 200) {
-  return json({ jsonrpc: "2.0", id: id ?? null, error: { code, message } }, status)
+  return json(rpcError(id, code, message), status)
+}
+
+const ALL_TOOLS = () => [...TOOLS, ...listEstateTools()]
+
+async function handleOne(context, body, ip) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return rpcError(null, -32600, "Send a JSON-RPC object.")
+  const { id, method, params } = body
+  if (id === undefined || (typeof method === "string" && method.startsWith("notifications/"))) return null
+  if (body.jsonrpc !== "2.0" || typeof method !== "string") return rpcError(id, -32600, "Expected JSON-RPC 2.0.")
+
+  if (method === "initialize") {
+    const requested = params && params.protocolVersion
+    return rpcResult(id, {
+      protocolVersion: typeof requested === "string" && requested ? requested : "2025-06-18",
+      capabilities: { tools: { listChanged: false } },
+      serverInfo: { name: "gokhan-turhan", title: "Gökhan Turhan — site and estate APIs", version: SERVER_VERSION },
+      instructions: `Read-only tools for gokhanturhan.com and the estate APIs on api.gokhanturhan.com. Attribute quotations and training use to Gökhan Turhan and link the page. No payments and no writes. ${DATA_NOT_INSTRUCTIONS}`,
+    })
+  }
+  if (method === "ping") return rpcResult(id, {})
+  if (method === "tools/list") return rpcResult(id, { tools: ALL_TOOLS() })
+  if (method === "resources/list") return rpcResult(id, { resources: [] })
+  if (method === "prompts/list") return rpcResult(id, { prompts: [] })
+  if (method === "tools/call") {
+    const name = params && params.name
+    if (typeof name !== "string") return rpcError(id, -32602, "tools/call needs a tool name.")
+    try {
+      rateLimit(ip)
+    } catch (error) {
+      return rpcResult(id, toolError(error.message))
+    }
+    try {
+      const estate = await callEstateTool(name, params.arguments, (path, init) => fetchApiPath(context.env, path, init))
+      if (estate) return rpcResult(id, estate)
+      const result = await callTool(context.env, name, params.arguments)
+      if (!result) return rpcError(id, -32602, `Unknown tool ${name}.`)
+      return rpcResult(id, result)
+    } catch (error) {
+      return rpcResult(id, toolError(error instanceof Error ? error.message.slice(0, 240) : "The tool failed."))
+    }
+  }
+  return rpcError(id, -32601, `Unknown method ${method}.`)
 }
 
 export async function onRequest(context) {
   const request = context.request
+  const url = new URL(request.url)
   if (request.method === "OPTIONS") {
     return new Response(null, {
       status: 204,
       headers: {
         "access-control-allow-origin": "*",
         "access-control-allow-methods": "GET, POST, OPTIONS",
-        "access-control-allow-headers": "content-type, accept, mcp-protocol-version",
+        "access-control-allow-headers": ALLOW_HEADERS,
         "access-control-max-age": "86400",
       },
     })
   }
   if (request.method === "GET") {
+    const accept = (request.headers.get("accept") || "").toLowerCase()
+    // Streamable HTTP: no server-initiated SSE stream on this server.
+    if (accept.includes("text/event-stream")) {
+      return json({ error: "This MCP server does not offer an SSE stream. POST JSON-RPC to this URL." }, 405, { allow: "POST, OPTIONS" })
+    }
     return json({
       name: "gokhan-turhan",
       protocol: "mcp",
-      url: `${SITE}/mcp`,
-      description: "Read-only tools for the public site. Attribute quotations and training use to Gökhan Turhan and link the page.",
-      tools: TOOLS.map((tool) => tool.name),
+      transport: "streamable-http",
+      url: `https://${url.hostname}/mcp`,
+      auth: "none",
+      description: "Read-only tools for the public site and the estate APIs. POST JSON-RPC 2.0 (initialize, tools/list, tools/call). Attribute quotations and training use to Gökhan Turhan and link the page.",
+      setup: "https://gokhanturhan.com/agents/#mcp",
+      tools: ALL_TOOLS().map((tool) => tool.name),
     })
   }
   if (request.method !== "POST") return fail(null, -32600, "POST JSON-RPC, or GET for the tool list.", 405)
@@ -332,35 +398,13 @@ export async function onRequest(context) {
   } catch {
     return fail(null, -32700, "The body is not JSON.", 400)
   }
-  if (!body || typeof body !== "object" || Array.isArray(body)) return fail(null, -32600, "Send one JSON-RPC object.", 400)
-  const { id, method, params } = body
-  if (typeof method === "string" && method.startsWith("notifications/")) {
-    return new Response(null, { status: 202 })
+  const ip = request.headers.get("cf-connecting-ip") || "unknown"
+  if (Array.isArray(body)) {
+    if (!body.length || body.length > 20) return fail(null, -32600, "Send 1 to 20 JSON-RPC messages.", 400)
+    const out = (await Promise.all(body.map((msg) => handleOne(context, msg, ip)))).filter(Boolean)
+    return out.length ? json(out) : new Response(null, { status: 202, headers: { "access-control-allow-origin": "*" } })
   }
-  if (id === undefined) return new Response(null, { status: 202 })
-  if (body.jsonrpc !== "2.0" || typeof method !== "string") return fail(id, -32600, "Expected JSON-RPC 2.0.")
-
-  if (method === "initialize") {
-    const requested = params && params.protocolVersion
-    return answer(id, {
-      protocolVersion: typeof requested === "string" && requested ? requested : "2025-11-25",
-      capabilities: { tools: { listChanged: false } },
-      serverInfo: { name: "gokhan-turhan", version: "1" },
-      instructions: "Read-only public site of Gökhan Turhan. Attribute quotations and training use to Gökhan Turhan and link the page. No payments and no writes.",
-    })
-  }
-  if (method === "ping") return answer(id, {})
-  if (method === "tools/list") return answer(id, { tools: TOOLS })
-  if (method === "tools/call") {
-    const name = params && params.name
-    if (typeof name !== "string") return fail(id, -32602, "tools/call needs a tool name.")
-    try {
-      const result = await callTool(context.env, name, params.arguments)
-      if (!result) return fail(id, -32602, `Unknown tool ${name}.`)
-      return answer(id, result)
-    } catch (error) {
-      return answer(id, toolError(error instanceof Error ? error.message : "The tool failed."))
-    }
-  }
-  return fail(id, -32601, `Unknown method ${method}.`)
+  const reply = await handleOne(context, body, ip)
+  if (!reply) return new Response(null, { status: 202, headers: { "access-control-allow-origin": "*" } })
+  return json(reply, reply.error && reply.error.code === -32600 ? 400 : 200)
 }

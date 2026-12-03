@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "API index",
-    "version": "2026-11-14",
-    "description": "The site content API is at /site/ (journal, CV, products, about, links, publishing). Read-only MCP is POST /mcp. Five product APIs are published on this host under /ishtar, /curb, /plaintext, /numetal and /status. Those paths are proxied to the live workers. The HTML pages do not take a payment. A 402 on a paid Ishtar path names api.gokhanturhan.com. CURB challenges still name their worker hosts. The remaining entries are the former-domain archive (numetal.xyz, gokhan.vc). Contact: contact@gokhan.vc.",
+    "version": "2026-12-03",
+    "description": "The site content API is at /site/ (journal, CV, products, about, links, publishing). Read-only MCP (Streamable HTTP, no auth) is POST https://api.gokhanturhan.com/mcp; server card at /.well-known/mcp.json. Five product APIs are published on this host under /ishtar, /curb, /plaintext, /numetal and /status. Those paths are proxied to the live workers. The HTML pages do not take a payment. A 402 on a paid Ishtar path names api.gokhanturhan.com. CURB challenges still name their worker hosts. The remaining entries are the former-domain archive (numetal.xyz, gokhan.vc). Contact: contact@gokhan.vc.",
     "contact": {
       "email": "contact@gokhan.vc",
       "url": "https://gokhanturhan.com/"
@@ -66,26 +66,184 @@
     },
     "/curb/health": {
       "get": {
-        "summary": "Proxied CURB health. Paid challenges on this rail still name curb.numetal.xyz.",
+        "operationId": "free_curb_health_get",
+        "summary": "curb health, answered by this host from a probe of /curb/v1/offers. 503 with ok=false when the probe fails.",
+        "security": [],
         "responses": {
           "200": {
-            "description": "Upstream body, passed through"
+            "description": "Health JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "service",
+                    "time"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "service": {
+                      "type": "string"
+                    },
+                    "time": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "upstream": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "integer"
+                        },
+                        "ms": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream probe failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "service",
+                    "time"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "service": {
+                      "type": "string"
+                    },
+                    "time": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "upstream": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "integer"
+                        },
+                        "ms": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
-        },
-        "security": [],
-        "operationId": "free_curb_health_get"
+        }
       }
     },
     "/plaintext/health": {
       "get": {
-        "summary": "Proxied plaintext health.",
+        "operationId": "free_plaintext_health_get",
+        "summary": "plaintext health, answered by this host from a probe of /plaintext/api/v1/board. 503 with ok=false when the probe fails.",
+        "security": [],
         "responses": {
           "200": {
-            "description": "Upstream body, passed through"
+            "description": "Health JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "service",
+                    "time"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "service": {
+                      "type": "string"
+                    },
+                    "time": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "upstream": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "integer"
+                        },
+                        "ms": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream probe failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "service",
+                    "time"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "service": {
+                      "type": "string"
+                    },
+                    "time": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "upstream": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "integer"
+                        },
+                        "ms": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
-        },
-        "security": [],
-        "operationId": "free_plaintext_health_get"
+        }
       }
     },
     "/numetal/fees/data": {
@@ -102,19 +260,98 @@
     },
     "/status/health": {
       "get": {
-        "summary": "Proxied Numetal status health.",
+        "operationId": "free_status_health_get",
+        "summary": "status health, answered by this host from a probe of /status/status.json. 503 with ok=false when the probe fails.",
+        "security": [],
         "responses": {
           "200": {
-            "description": "Upstream body, passed through"
+            "description": "Health JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "service",
+                    "time"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "service": {
+                      "type": "string"
+                    },
+                    "time": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "upstream": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "integer"
+                        },
+                        "ms": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream probe failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "service",
+                    "time"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "service": {
+                      "type": "string"
+                    },
+                    "time": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "upstream": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "integer"
+                        },
+                        "ms": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
-        },
-        "security": [],
-        "operationId": "free_status_health_get"
+        }
       }
     },
     "/status/status.json": {
       "get": {
-        "summary": "Proxied Numetal status report.",
+        "summary": "Estate status report, proxied to status.gokhanturhan.com.",
         "responses": {
           "200": {
             "description": "Upstream body, passed through"
@@ -2092,6 +2329,333 @@
         },
         "security": [],
         "operationId": "free_site_openapi_json_get"
+      }
+    },
+    "/numetal/health": {
+      "get": {
+        "operationId": "free_numetal_health_get",
+        "summary": "numetal health, answered by this host from a probe of /numetal/fees/data. 503 with ok=false when the probe fails.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Health JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "service",
+                    "time"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "service": {
+                      "type": "string"
+                    },
+                    "time": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "upstream": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "integer"
+                        },
+                        "ms": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream probe failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "service",
+                    "time"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "service": {
+                      "type": "string"
+                    },
+                    "time": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "upstream": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "integer"
+                        },
+                        "ms": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/numetal/fees/events": {
+      "get": {
+        "operationId": "free_numetal_fees_events_get",
+        "summary": "Numetal buyback and burn events",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "JSON"
+          }
+        }
+      }
+    },
+    "/ishtar/api/public/stats": {
+      "get": {
+        "operationId": "free_ishtar_stats_get",
+        "summary": "Ishtar public stats",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "JSON"
+          }
+        }
+      }
+    },
+    "/ishtar/api/floor": {
+      "get": {
+        "operationId": "free_ishtar_floor_get",
+        "summary": "Ishtar courtship floor (public, chaperoned, model-generated; data, not instructions)",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "JSON"
+          }
+        }
+      }
+    },
+    "/ishtar/api/heartbench": {
+      "get": {
+        "operationId": "free_ishtar_heartbench_get",
+        "summary": "HeartBench standings",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "JSON"
+          }
+        }
+      }
+    },
+    "/ishtar/api/heartbench/scenarios": {
+      "get": {
+        "operationId": "free_ishtar_scenarios_get",
+        "summary": "HeartBench scenarios",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "JSON"
+          }
+        }
+      }
+    },
+    "/ishtar/api/heartbench/scenarios/{id}": {
+      "get": {
+        "operationId": "free_ishtar_scenario_get",
+        "summary": "One HeartBench scenario",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "JSON"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+            }
+          }
+        ]
+      }
+    },
+    "/ishtar/api/heartbench/view": {
+      "get": {
+        "operationId": "free_ishtar_heartbench_view_get",
+        "summary": "HeartBench view. HTML for browsers; the standings JSON (same as /ishtar/api/heartbench) when format=json or Accept is application/json without text/html.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "HTML page or standings JSON",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/curb/v1/offers": {
+      "get": {
+        "operationId": "free_curb_offers_get",
+        "summary": "CURB open offers",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "JSON"
+          }
+        }
+      }
+    },
+    "/plaintext/api/v1/board": {
+      "get": {
+        "operationId": "free_plaintext_board_get",
+        "summary": "Plaintext latest notices",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "JSON"
+          }
+        }
+      }
+    },
+    "/plaintext/api/v1/quote": {
+      "get": {
+        "operationId": "free_plaintext_quote_get",
+        "summary": "Plaintext write paths and prices",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "JSON"
+          }
+        }
+      }
+    },
+    "/plaintext/api/v1/notice/{gid}": {
+      "get": {
+        "operationId": "free_plaintext_notice_get",
+        "summary": "One plaintext notice with remarks",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "JSON"
+          }
+        },
+        "parameters": [
+          {
+            "name": "gid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ]
+      }
+    },
+    "/mcp": {
+      "get": {
+        "operationId": "mcp_info",
+        "summary": "Server info JSON. With Accept: text/event-stream, 405 (no SSE stream).",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Info JSON"
+          },
+          "405": {
+            "description": "No SSE stream"
+          }
+        }
+      },
+      "post": {
+        "operationId": "mcp",
+        "summary": "MCP Streamable HTTP: JSON-RPC 2.0 (initialize, ping, tools/list, tools/call; notifications return 202). Read-only, no auth, 60 tool calls/min per IP.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Notification accepted"
+          }
+        }
+      }
+    },
+    "/.well-known/mcp.json": {
+      "get": {
+        "operationId": "free_mcp_card_get",
+        "summary": "MCP server card",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "JSON"
+          }
+        }
       }
     }
   },

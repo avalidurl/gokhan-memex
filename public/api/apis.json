@@ -44,6 +44,38 @@
       "base": "https://gokhanturhan.com/api/site/"
     },
     {
+      "slug": "mcp",
+      "name": "Estate MCP",
+      "domain": "gokhanturhan.com",
+      "former_base": "gokhanturhan.com",
+      "kind": "MCP · Streamable HTTP",
+      "status": "live",
+      "as_of": "2026-12-03",
+      "tags": [
+        "reading",
+        "agents",
+        "status"
+      ],
+      "protocols": [
+        "mcp"
+      ],
+      "payments": "none",
+      "endpoints": [
+        "POST /mcp",
+        "GET /mcp",
+        "GET /.well-known/mcp.json"
+      ],
+      "docs": "https://gokhanturhan.com/agents/#mcp",
+      "product_page": "https://gokhanturhan.com/agents/#mcp",
+      "check": {
+        "checked": "2026-12-03",
+        "method": "POST",
+        "result": "initialize, tools/list and tools/call answered over Streamable HTTP. Read-only: 9 site tools and 8 estate tools. No auth, no payment."
+      },
+      "rail": "/mcp",
+      "base": "https://api.gokhanturhan.com/mcp"
+    },
+    {
       "slug": "ishtar",
       "name": "Ishtar API",
       "domain": "numetal.xyz",
@@ -76,6 +108,7 @@
         "GET /api/heartbench/scenarios",
         "GET /api/heartbench/scenarios/{id}",
         "GET /api/heartbench/view",
+        "GET /api/heartbench/view?format=json",
         "GET|POST /mcp",
         "GET /skill",
         "GET /.well-known/x402",
@@ -146,7 +179,7 @@
       "check": {
         "checked": "2026-11-14",
         "method": "GET",
-        "result": "GET https://api.gokhanturhan.com/curb/health returned 200. An unpaid POST /curb/v1/pay is the worker 402. The signed resource is still https://curb.numetal.xyz/v1/pay."
+        "result": "GET https://api.gokhanturhan.com/curb/health returned 200. An unpaid POST /curb/v1/pay is the worker 402. The signed resource is still https://curb.numetal.xyz/v1/pay. GET /curb/health is answered by this host from a probe of /curb/v1/offers."
       },
       "rail": "/curb/",
       "base": "https://api.gokhanturhan.com/curb/"
@@ -211,7 +244,8 @@
       "payments": null,
       "endpoints": [
         "GET /fees/data",
-        "GET /fees/events"
+        "GET /fees/events",
+        "GET /health"
       ],
       "docs": "https://api.gokhanturhan.com/numetal-fees/",
       "product_page": "https://gokhanturhan.com/numetal/",
@@ -250,9 +284,9 @@
       "x402_manifest": null,
       "mcp": null,
       "check": {
-        "checked": "2026-11-14",
+        "checked": "2026-12-03",
         "method": "GET",
-        "result": "GET https://api.gokhanturhan.com/status/health returned 200. GET /status/status.json returned 200 and reported overall outage."
+        "result": "GET /status/status.json is proxied to status.gokhanturhan.com and returns 200 JSON. GET /status/health is answered by this host from that report."
       },
       "rail": "/status/",
       "base": "https://api.gokhanturhan.com/status/"
@@ -493,7 +527,7 @@
     }
   ],
   "contact": "contact@gokhan.vc",
-  "checked": "2026-11-14",
+  "checked": "2026-12-03",
   "purpose_tags": [
     "reading",
     "publishing",
@@ -520,5 +554,31 @@
     "/plaintext/",
     "/numetal/",
     "/status/"
-  ]
+  ],
+  "mcp": {
+    "url": "https://api.gokhanturhan.com/mcp",
+    "transport": "streamable-http",
+    "auth": "none",
+    "server_card": "https://api.gokhanturhan.com/.well-known/mcp.json",
+    "setup": "https://gokhanturhan.com/agents/#mcp",
+    "tools": [
+      "search_pages",
+      "get_page",
+      "search_journal",
+      "get_post",
+      "get_cv",
+      "list_products",
+      "get_product",
+      "list_links",
+      "list_works",
+      "list_estate_apis",
+      "get_site_collection",
+      "get_health",
+      "get_status_report",
+      "get_numetal_fees",
+      "get_plaintext",
+      "get_ishtar_public",
+      "get_curb_offers"
+    ]
+  }
 }
