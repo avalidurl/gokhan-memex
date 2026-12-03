@@ -121,6 +121,9 @@ function json(body, status = 200, extra = {}) {
     "access-control-allow-headers": ALLOW_HEADERS,
     "access-control-expose-headers": "mcp-session-id, mcp-protocol-version",
     "cache-control": "no-store",
+    "cdn-cache-control": "no-store",
+    "cloudflare-cdn-cache-control": "no-store",
+    vary: "accept",
     "x-content-type-options": "nosniff",
     ...extra,
   }
