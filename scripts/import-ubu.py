@@ -6,7 +6,7 @@
 Writes origins/ubu/{index.html,reader/index.html,favicon.svg,logo.svg} and
 public/media/archive/ubu/ (books, covers, logos, og card, licence text).
 Idempotent: files are only touched when their bytes change, so a re-run on an
-unchanged build leaves a clean worktree. Never deletes anything.
+unchanged build leaves a clean worktree. Never deletes anything. After writing origins/ubu/index.html, re-injects the Hugging Face Spaces band via scripts/inject-hf-spaces.mjs.
 
 Not prepare-origins.py: that recaptures every product from /workspace/archive-plan
 and wipes origins/. This only refreshes UBU from the build tool's output.
@@ -14,6 +14,7 @@ and wipes origins/. This only refreshes UBU from the build tool's output.
 from __future__ import annotations
 
 import argparse
+import subprocess
 import sys as _s
 _s.dont_write_bytecode = True
 import importlib.util
@@ -107,6 +108,15 @@ def main() -> int:
         t = (src / "hrl-1.1.txt").read_text(encoding="utf-8")
         t = t.replace(f"{OLD}/hrl-1.1.txt", f"{SITE}/media/archive/ubu/hrl-1.1.txt").replace(f"{OLD}/", f"{SITE}/ubu/")
         put(repo / "public/media/archive/ubu/hrl-1.1.txt", t.encode("utf-8"), changed)
+
+
+    idx = repo / "origins/ubu/index.html"
+    inject = HERE / "inject-hf-spaces.mjs"
+    if inject.exists() and idx.exists():
+        before = idx.read_bytes()
+        subprocess.run(["node", str(inject), str(idx)], check=False)
+        if idx.read_bytes() != before and str(idx) not in changed:
+            changed.append(str(idx))
 
     for c in changed:
         print("  updated", Path(c).relative_to(repo))

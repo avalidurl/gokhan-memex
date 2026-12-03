@@ -1,0 +1,44 @@
+{
+  "author": "gokhanturhan",
+  "source": "https://huggingface.co/api/spaces?author=gokhanturhan&limit=1000",
+  "fetchedAt": "2026-12-03T14:20:00Z",
+  "orgs": [],
+  "spaces": [
+    {
+      "id": "gokhanturhan/CLINAMEN-Oracle",
+      "name": "CLINAMEN-Oracle",
+      "title": "CLINAMEN Oracle",
+      "emoji": "🌀",
+      "url": "https://huggingface.co/spaces/gokhanturhan/CLINAMEN-Oracle",
+      "createdAt": "2026-07-22T11:59:16.000Z",
+      "pinned": true
+    },
+    {
+      "id": "gokhanturhan/qwen-stefani",
+      "name": "qwen-stefani",
+      "title": "Qwen Stefani",
+      "emoji": "🎤",
+      "url": "https://huggingface.co/spaces/gokhanturhan/qwen-stefani",
+      "createdAt": "2026-10-29T12:28:42.000Z",
+      "pinned": false
+    },
+    {
+      "id": "gokhanturhan/CLINAMEN-Farsight",
+      "name": "CLINAMEN-Farsight",
+      "title": "CLINAMEN-Farsight",
+      "emoji": "🔭",
+      "url": "https://huggingface.co/spaces/gokhanturhan/CLINAMEN-Farsight",
+      "createdAt": "2026-08-21T21:24:14.000Z",
+      "pinned": false
+    },
+    {
+      "id": "gokhanturhan/CLINAMEN-Chat",
+      "name": "CLINAMEN-Chat",
+      "title": "CLINAMEN-Chat",
+      "emoji": "🌀",
+      "url": "https://huggingface.co/spaces/gokhanturhan/CLINAMEN-Chat",
+      "createdAt": "2026-07-22T13:47:13.000Z",
+      "pinned": false
+    }
+  ]
+}

@@ -93,7 +93,7 @@
   }
   .bar{height:10px; background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px); margin-top:2.5rem;}
   .topnav{position:sticky; top:0; z-index:50; background:var(--paper); border-bottom:2px solid var(--ink);
-    margin:-2.5rem -1.25rem 2.4rem; padding:.85rem 1rem; display:flex; flex-wrap:wrap; align-items:center;
+    margin:0 -1.25rem 2.4rem; padding:.85rem 1rem; display:flex; flex-wrap:wrap; align-items:center;
     gap:.55rem 1.5rem; font-size:13px; letter-spacing:.07em; text-transform:uppercase;}
   .topnav .brand{font-weight:700; letter-spacing:.13em; font-size:14.5px;}
   .topnav .rd{border:2px solid var(--neon); color:var(--ink); text-decoration:none; padding:.32rem .75rem; font-weight:700; letter-spacing:.11em;}
@@ -112,6 +112,55 @@
 <body>
 <div class="gt-bar" role="navigation" aria-label="Bureau"><a href="/">Gökhan Turhan</a> · <a href="/products/">Products</a> · <b>UBU · CLINAMEN</b> · <a href="/ubu/file/">Bureau file</a></div>
 
+
+<!-- hf-spaces-band:start -->
+<style>
+  .gt-bar{margin:-2.5rem -1.25rem 0;width:auto;}
+  .topnav{margin:0 -1.25rem 2.4rem;}
+  .hf-spaces{
+    --hf-bg:#03353d; --hf-ink:#e8fbff; --hf-muted:#9ad7e0;
+    --hf-line:#5ec9d6; --hf-chip:#0a4f5a; --hf-chip-line:#2a8a98; --hf-chip-hover:#0d5e6b;
+    margin:0 -1.25rem; background:var(--hf-bg); color:var(--hf-ink);
+    border-bottom:2px solid var(--hf-line); padding:.7rem 1rem;
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:.55rem .85rem;
+    font-size:12.5px; letter-spacing:.04em;
+  }
+  .hf-spaces .lbl{
+    font-size:10.5px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--hf-muted); flex:0 0 auto;
+  }
+  .hf-spaces ul{
+    list-style:none; display:flex; flex-wrap:wrap; gap:.4rem .45rem;
+    margin:0; padding:0; flex:1 1 12rem;
+  }
+  .hf-spaces a{
+    display:inline-block; color:var(--hf-ink); background:var(--hf-chip);
+    border:1px solid var(--hf-chip-line); text-decoration:none; text-shadow:none;
+    padding:.28rem .62rem; letter-spacing:.06em; text-transform:uppercase;
+    font-size:11.5px; text-decoration-color:transparent;
+  }
+  .hf-spaces a:hover{
+    color:#ffffff; background:var(--hf-chip-hover); border-color:var(--hf-line);
+    text-decoration:none; text-shadow:0 0 8px color-mix(in srgb,var(--hf-line) 50%,transparent);
+  }
+  @media (prefers-color-scheme:dark){
+    .hf-spaces{
+      --hf-bg:#021c22; --hf-ink:#e8fbff; --hf-muted:#8fd0d9;
+      --hf-line:#6ad4e2; --hf-chip:#03343d; --hf-chip-line:#3a9aa8; --hf-chip-hover:#0a4c57;
+    }
+  }
+  @media (max-width:640px){ .hf-spaces{padding:.65rem .8rem;} }
+</style>
+<aside class="hf-spaces" aria-label="Hugging Face Spaces">
+  <div class="lbl">Spaces</div>
+  <ul>
+    <li><a href="https://huggingface.co/spaces/gokhanturhan/CLINAMEN-Oracle" target="_blank" rel="noopener noreferrer">🌀 CLINAMEN Oracle</a></li>
+    <li><a href="https://huggingface.co/spaces/gokhanturhan/qwen-stefani" target="_blank" rel="noopener noreferrer">🎤 Qwen Stefani</a></li>
+    <li><a href="https://huggingface.co/spaces/gokhanturhan/CLINAMEN-Farsight" target="_blank" rel="noopener noreferrer">🔭 CLINAMEN-Farsight</a></li>
+    <li><a href="https://huggingface.co/spaces/gokhanturhan/CLINAMEN-Chat" target="_blank" rel="noopener noreferrer">🌀 CLINAMEN-Chat</a></li>
+  </ul>
+</aside>
+<!-- hf-spaces-band:end -->
 <nav class="topnav">
   <a class="brand" href="/ubu/">BIS · CLINAMEN</a>
   <a class="rd" href="/ubu/reader/">The Bureau Reader ↗</a>
