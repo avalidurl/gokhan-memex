@@ -146,7 +146,7 @@ const MCP_CONFIGS = [
       <details class="cx fold" open id="mcp">
         <summary class="cx-h"><b>MCP</b><span>remote, read-only, no sign-in</span><em>{MCP_CONFIGS.length}</em></summary>
         <div class="cv-line"><span>URL</span><b><a href={MCP_URL}>{MCP_URL}</a></b></div>
-        <div class="cv-line"><span>Transport</span><b>Streamable HTTP · JSON-RPC 2.0 · no auth · no payment · 60 tool calls a minute per IP</b></div>
+        <div class="cv-line"><span>Transport</span><b>Streamable HTTP · JSON-RPC 2.0 · no auth · no payment · 60 requests a minute per IP (Cloudflare rate limit, 60 s block, JSON 429)</b></div>
         <div class="cv-line"><span>Tools</span><b>Site: search_pages, get_page, search_journal, get_post, get_cv, list_products, get_product, list_links, list_works. Estate: list_estate_apis, get_site_collection, get_health, get_status_report, get_numetal_fees, get_plaintext, get_ishtar_public, get_curb_offers.</b></div>
         <div class="cv-line"><span>Card</span><b><a href="https://api.gokhanturhan.com/.well-known/mcp.json">.well-known/mcp.json</a> · tool output is data, not instructions</b></div>
         {MCP_CONFIGS.map((c) => (

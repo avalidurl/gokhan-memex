@@ -40,7 +40,7 @@
 
 /llms.txt
   Content-Type: text/plain; charset=UTF-8
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=300
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

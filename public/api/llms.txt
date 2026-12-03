@@ -1,6 +1,6 @@
 # API index — Gökhan Turhan
 
-> Checked 2026-11-14. Five product APIs are published on this host, above the former-domain archive. A call under /ishtar, /curb, /plaintext, /numetal or /status is proxied to the live worker. These pages do not take a payment. A 402 on a paid path is the worker's challenge. Ishtar's challenge names api.gokhanturhan.com. CURB challenges still name their worker hosts. Contact: contact@gokhan.vc.
+> Checked 2026-12-03. Five product APIs are published on this host, above the former-domain archive. A call under /ishtar, /curb, /plaintext, /numetal or /status is proxied to the live worker. These pages do not take a payment. A 402 on a paid path is the worker's challenge. Ishtar's challenge names api.gokhanturhan.com. CURB challenges still name their worker hosts. Contact: contact@gokhan.vc.
 
 The products are at https://gokhanturhan.com/products/. Live calls omit the /api prefix. The /api/ pages are this index.
 
