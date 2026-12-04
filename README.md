@@ -274,6 +274,6 @@ Also public and linked from the register: [avalidurl/feedhub](https://github.com
 
 ## License
 
-There is no `LICENSE` file in this repository, and GitHub does not record a license.
+The code in this repository is licensed under the MIT License. See [`LICENSE`](LICENSE).
 
-**Site content is all rights reserved** © Gökhan Turhan. **The code license is not specified yet.** Do not assume you may reuse the source beyond GitHub’s terms for viewing a public repo. If you want to use the code or the writing, contact [contact@gokhan.vc](mailto:contact@gokhan.vc).
+**Site content is all rights reserved** © Gökhan Turhan. If you want to use the writing, contact [contact@gokhan.vc](mailto:contact@gokhan.vc).
