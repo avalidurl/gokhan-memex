@@ -1,0 +1,29 @@
+name: Send journal letter
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/content/blog/**"
+
+concurrency:
+  group: send-journal
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Mail new posts
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          JOURNAL_SEND: ${{ vars.JOURNAL_SEND }}
+          BEFORE_SHA: ${{ github.event.before }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: node scripts/send-journal.mjs
