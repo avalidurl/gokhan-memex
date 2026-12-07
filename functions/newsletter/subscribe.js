@@ -1,4 +1,5 @@
 import { b64url, mintToken } from '../lib/list-token.js'
+import { sendCloudflareMail } from '../lib/cf-mail.js'
 
 function page(title, body) {
   const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>body{margin:0;background:#fff;color:#111;font:16px/1.45 system-ui,sans-serif}main{max-width:36rem;margin:4rem auto;padding:0 1.25rem}a{color:inherit}</style><main><h1>${title}</h1>${body}<p><a href="/journal/">Back to the journal</a></p></main>`
@@ -6,21 +7,12 @@ function page(title, body) {
 }
 
 async function sendConfirm(env, email, link) {
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      authorization: `Bearer ${env.RESEND_API_KEY}`,
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify({
-      from: 'Journal by Gökhan Turhan <contact@gokhan.vc>',
-      to: [email],
-      subject: 'Confirm your subscription',
-      html: `<p>Confirm you want letters from the journal at gokhanturhan.com.</p><p><a href="${link}">Confirm subscription</a></p><p>If this was not you, ignore this email.</p>`,
-      text: `Confirm your subscription: ${link}`,
-    }),
+  await sendCloudflareMail(env, {
+    to: email,
+    subject: 'Confirm your subscription',
+    html: `<p>Confirm you want letters from the journal at gokhanturhan.com.</p><p><a href="${link}">Confirm subscription</a></p><p>If this was not you, ignore this email.</p>`,
+    text: `Confirm your subscription: ${link}`,
   })
-  if (!res.ok) throw new Error(`resend ${res.status}`)
 }
 
 
@@ -53,7 +45,7 @@ async function allowed(env, request) {
 
 export async function onRequestPost(context) {
   const { request, env } = context
-  if (!env.FEEDHUB || !env.RESEND_API_KEY || !env.UNSUB_SECRET) {
+  if (!env.FEEDHUB || !env.JOURNAL_MAIL_URL || !env.MAIL_HOOK || !env.UNSUB_SECRET) {
     return page('Not ready', '<p>The list could not take an address just now. Write to <a href="mailto:contact@gokhan.vc">contact@gokhan.vc</a>.</p>')
   }
   const form = await request.formData()

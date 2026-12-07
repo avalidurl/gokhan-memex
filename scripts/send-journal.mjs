@@ -9,30 +9,12 @@ import { readFileSync } from 'node:fs'
 import { basename } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID
-const TOKEN = process.env.CLOUDFLARE_API_TOKEN
-const DB = '0165711f-4e9e-4f51-b8bc-75d897afedf1'
-const FROM = { address: 'newsletter@gokhanturhan.com', name: 'Journal by Gökhan Turhan' }
-const REPLY = 'contact@gokhan.vc'
-const BATCH = 50
+const MAIL_URL = (process.env.JOURNAL_MAIL_URL || '').replace(/\/$/, '')
+const MAIL_HOOK = process.env.MAIL_HOOK
 
 function fail(msg) {
   console.error(msg)
   process.exit(1)
-}
-
-async function d1(sql, params = []) {
-  const res = await fetch(
-    `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT}/d1/database/${DB}/query`,
-    {
-      method: 'POST',
-      headers: { authorization: `Bearer ${TOKEN}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ sql, params }),
-    },
-  )
-  const body = await res.json().catch(() => null)
-  if (!res.ok || !body?.success) fail(`list read failed (${res.status})`)
-  return body.result[0].results
 }
 
 function field(fm, key) {
@@ -201,27 +183,25 @@ function letter(post) {
   return { subject: post.title.slice(0, 998), text, html }
 }
 
-async function sendBatch(message, recipients) {
-  const payload = {
-    from: FROM,
-    to: recipients[0],
-    reply_to: REPLY,
-    subject: message.subject,
-    html: message.html,
-    text: message.text,
-  }
-  if (recipients.length > 1) payload.bcc = recipients.slice(1)
-  const res = await fetch(
-    `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT}/email/sending/send`,
-    {
-      method: 'POST',
-      headers: { authorization: `Bearer ${TOKEN}`, 'content-type': 'application/json' },
-      body: JSON.stringify(payload),
+async function postIssue(slug, message) {
+  const res = await fetch(`${MAIL_URL}/issue`, {
+    method: 'POST',
+    headers: {
+      authorization: `Bearer ${MAIL_HOOK}`,
+      'content-type': 'application/json',
+      'user-agent': 'journal-mail/1.0',
     },
-  )
+    body: JSON.stringify({
+      slug,
+      subject: message.subject,
+      html: message.html,
+      text: message.text,
+    }),
+  })
   if (!res.ok) fail(`send failed (${res.status})`)
   const body = await res.json().catch(() => null)
-  if (!body?.success) fail('send rejected')
+  if (!body?.ok) fail('send rejected')
+  return body
 }
 
 async function main() {
@@ -229,18 +209,12 @@ async function main() {
     console.log('JOURNAL_SEND is not 1. No letter sent.')
     return
   }
-  if (!ACCOUNT || !TOKEN) fail('CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is missing.')
-  await d1('CREATE TABLE IF NOT EXISTS journal_letters (slug TEXT PRIMARY KEY, sent_at INTEGER NOT NULL)')
+  if (!MAIL_URL || !MAIL_HOOK) fail('JOURNAL_MAIL_URL or MAIL_HOOK is missing.')
   const files = changedPosts()
   if (!files.length) {
     console.log('No new journal files in this push.')
     return
   }
-  const active = (
-    await d1(
-      "SELECT email FROM subscribers WHERE email_status = 'active' AND email IS NOT NULL AND length(trim(email)) > 0 ORDER BY email",
-    )
-  ).map((row) => row.email)
   for (const file of files) {
     const slug = basename(file).replace(/\.(md|mdx)$/, '')
     const raw = readFileSync(file, 'utf8')
@@ -249,20 +223,11 @@ async function main() {
       console.log(`skip draft ${slug}`)
       continue
     }
-    const seen = await d1('SELECT slug FROM journal_letters WHERE slug = ?1', [slug])
-    if (seen.length) {
-      console.log(`already recorded ${slug}`)
-      continue
-    }
     if (!meta.title) fail(`missing title for ${slug}`)
     const message = letter({ slug, title: meta.title, body: bodyAfterFrontmatter(raw) })
-    let batches = 0
-    for (let i = 0; i < active.length; i += BATCH) {
-      await sendBatch(message, active.slice(i, i + BATCH))
-      batches += 1
-    }
-    await d1('INSERT INTO journal_letters (slug, sent_at) VALUES (?1, ?2)', [slug, Date.now()])
-    console.log(`sent ${slug} to ${active.length} active addresses in ${batches} batches`)
+    const result = await postIssue(slug, message)
+    if (result.skipped) console.log(`already recorded ${slug}`)
+    else console.log(`sent ${slug} to ${result.recipients} active addresses in ${result.batches} batches`)
   }
 }
 

@@ -1,0 +1,14 @@
+{
+  "name": "journal-mail",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "send_email": [{ "name": "EMAIL" }],
+  "d1_databases": [
+    {
+      "binding": "FEEDHUB",
+      "database_name": "feedhub",
+      "database_id": "0165711f-4e9e-4f51-b8bc-75d897afedf1"
+    }
+  ]
+}
