@@ -1,5 +1,6 @@
 import rss from '@astrojs/rss'
 import { getCollection } from 'astro:content'
+import { entrySlug } from '@/lib/entry-slug'
 import { plainPostTitle } from '@/lib/utils'
 
 /** Channel contact; must match public site mailto (see cv.ts / privacy / disclaimer). */
@@ -20,7 +21,7 @@ export async function GET(context) {
       title: plainPostTitle(post.data.title),
       pubDate: post.data.publishDate,
       description: post.data.description,
-      link: `/journal/${post.slug}/`,
+      link: `/journal/${entrySlug(post)}/`,
       // guid = canonical URL (isPermaLink), set by @astrojs/rss from link
       categories: [post.data.category, ...(post.data.tags || [])].filter(Boolean),
       // RSS 2.0: author should be email (optional name in parentheses)
