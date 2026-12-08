@@ -76,6 +76,11 @@ const customSchemas = post.data.schema ? (Array.isArray(post.data.schema) ? post
 // CONTENTS box: numbered list of in-page section links (depth 2-3).
 const tocHeadings = headings.filter(h => h.depth === 2 || h.depth === 3)
 const showToc = tocHeadings.length >= 2
+
+// Hide the lede when the description just repeats the post's opening paragraph.
+const _norm = (t = '') => t.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`>#]/g, '').replace(/[“”"‘’']/g, '').replace(/\s+/g, ' ').trim();
+const _desc = _norm(post.data.description || '');
+const showLede = !!_desc && !_norm(post.body || '').startsWith(_desc.slice(0, 80));
 ---
 
 <BaseLayout
@@ -145,7 +150,7 @@ const showToc = tocHeadings.length >= 2
           </p>
         )}
 
-        {post.data.description && (
+        {showLede && (
           <p class="dispatch-lede">{post.data.description}</p>
         )}
 
