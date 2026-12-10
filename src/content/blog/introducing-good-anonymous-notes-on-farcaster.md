@@ -1,5 +1,5 @@
 ---
-title: "Introducing Good, a Farcaster miniapp"
+title: "Introducing Good: Anonymous Notes on Farcaster for Anyone"
 description: "Good is a Farcaster mini app for anonymous questions, compliments and wishes. How it works, what it stores, and where it goes next."
 publishDate: 2026-12-10
 author: "Gökhan Turhan"
