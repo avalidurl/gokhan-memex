@@ -130,6 +130,11 @@ export default defineConfig({
     })
   ],
   markdown: {
+    // Astro's content store keys its cache of rendered Markdown on a JSON digest of
+    // this config, which drops functions. A change to a rehype plugin alone therefore
+    // reuses stale rendered posts from the Cloudflare Pages build cache. Bump this
+    // whenever rehypeCdnImages (or another Markdown plugin) changes.
+    remarkRehype: { contentCacheBust: 'raw-html-cdn-images-1' },
     shikiConfig: {
       // House code register — no color literals in the emitted HTML. The
       // css-variables theme makes the highlighter emit var(--astro-code-*)
