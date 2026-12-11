@@ -68,6 +68,23 @@ def fix_html(html: str, canonical: str, *, reader: bool) -> str:
         html,
     )
     html = html.replace("itself. See CCRU glossary.</li>", "itself.</li>")
+    # The favicon is the face photo everywhere on gokhanturhan.com, including /ubu/.
+    html = re.sub(
+        r'<link\b[^>]*\brel\s*=\s*["\']?(?:shortcut icon|icon|apple-touch-icon)["\']?[^>]*>\s*',
+        "",
+        html,
+        flags=re.I,
+    )
+    html = re.sub(
+        r"(<head\b[^>]*>)",
+        lambda m: m.group(1)
+        + '\n<link rel="icon" type="image/jpeg" href="/favicon-avatar.jpg">'
+        + '\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">'
+        + '\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+        html,
+        count=1,
+        flags=re.I,
+    )
     return html
 
 

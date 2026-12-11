@@ -366,7 +366,7 @@ export function cvRawHtmlDocument(site: URL): string {
       .replace(/"/g, '&quot;')
 
   const parts: string[] = []
-  parts.push(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/>`)
+  parts.push(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" type="image/jpeg" href="/favicon-avatar.jpg"/><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/>`)
   parts.push(`<meta name="viewport" content="width=device-width, initial-scale=1"/>`)
   parts.push(`<title>${esc(cvMeta.name)} — CV</title>`)
   parts.push(`<meta name="description" content="${esc(cvMeta.tagline)}"/>`)

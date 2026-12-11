@@ -238,7 +238,7 @@ for (const [name, data] of Object.entries(files)) {
 const rows = resources.filter(([slug]) => slug !== 'index').map(([slug, name, href, page]) =>
   `<div class="cx-r"><span>/${slug}.json</span><span><a class="nm" href="/api/site/${slug}.json">${name}</a> — <a href="${page}">page</a></span></div>`
 ).join('') + '<div class="cx-r"><span>POST /mcp</span><span><a class="nm" href="/mcp">Site MCP</a> — read-only tools for these same pages</span></div>'
-const html = `<!doctype html><html lang="en"><head><link rel="stylesheet" href="/fonts.css"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+const html = `<!doctype html><html lang="en"><head><link rel="icon" type="image/jpeg" href="/favicon-avatar.jpg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/fonts.css"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Site content · API index · Gökhan Turhan</title>
 <meta name="description" content="Read-only JSON for the journal, CV, products, about guides, links, and publishing.">
 <meta name="robots" content="index, follow"><link rel="canonical" href="https://gokhanturhan.com/api/site/"><link rel="alternate" type="application/json" href="https://gokhanturhan.com/api/site/index.json">
