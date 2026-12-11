@@ -8,7 +8,7 @@ tags: ["funding-mechanisms", "grantmaking", "funding-overhang", "ai-safety", "ai
 heroImage: "/media/funding-mechanisms/funding-mechanisms-hero.png"
 heroImageAlt: "On Effective Funding Mechanisms 1: a white smile on effective altruism teal"
 excerpt: "Funding overhang circulates inside warm local trust graphs while AI-empowered builders outside them stay stranded."
-seoKeywords: ["funding mechanisms", "grantmaking", "funding overhang", "quadratic funding", "mechanism design", "AI safety", "AI alignment"]
+seoKeywords: ["funding mechanisms", "grantmaking", "funding overhang", "quadratic funding", "mechanism design", "AI safety", "AI alignment", "effective altruism"]
 draft: false
 ---
 

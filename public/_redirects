@@ -1,4 +1,8 @@
 # Redirect old blog URLs (if needed)
+# Renamed journal post: On Funding Mechanisms 1 -> On Effective Funding Mechanisms 1
+/journal/on-funding-mechanisms-1 /journal/on-effective-funding-mechanisms-1/ 301
+/journal/on-funding-mechanisms-1/ /journal/on-effective-funding-mechanisms-1/ 301
+
 # Legacy feed URLs: both point at the journal feed.
 /blog/rss.xml /rss.xml 301
 /blog/rss.xml/ /rss.xml 301

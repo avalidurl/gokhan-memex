@@ -37,7 +37,10 @@ function frontmatter(text) {
 
 function changedPosts() {
   // Manual run: SEND_SLUG=<slug> mails that one post (workflow_dispatch).
-  const only = (process.env.SEND_SLUG || '').trim()
+  // Renamed posts: the old slug keeps working as a dispatch alias.
+  const aliases = { 'on-funding-mechanisms-1': 'on-effective-funding-mechanisms-1' }
+  const requested = (process.env.SEND_SLUG || '').trim()
+  const only = aliases[requested] || requested
   if (only) {
     const hit = ['md', 'mdx'].map((ext) => `src/content/blog/${only}.${ext}`).find((f) => existsSync(f))
     return hit ? [hit] : []
