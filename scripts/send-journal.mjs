@@ -5,7 +5,7 @@
  * sent_at 0 is the backlog seed, not a delivery.
  */
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { basename } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -36,6 +36,12 @@ function frontmatter(text) {
 }
 
 function changedPosts() {
+  // Manual run: SEND_SLUG=<slug> mails that one post (workflow_dispatch).
+  const only = (process.env.SEND_SLUG || '').trim()
+  if (only) {
+    const hit = ['md', 'mdx'].map((ext) => `src/content/blog/${only}.${ext}`).find((f) => existsSync(f))
+    return hit ? [hit] : []
+  }
   const before = process.env.BEFORE_SHA || ''
   const sha = process.env.GITHUB_SHA || 'HEAD'
   const range = before && !/^0+$/.test(before) ? [before, sha] : ['HEAD~1', 'HEAD']
@@ -183,6 +189,14 @@ function letter(post) {
   return { subject: post.title.slice(0, 998), text, html }
 }
 
+// A hand-built letter in newsletter-letters/<slug>.{html,txt} replaces the generated one (hero image, figures).
+function handBuilt(slug) {
+  const html = `newsletter-letters/${slug}.html`
+  const text = `newsletter-letters/${slug}.txt`
+  if (!existsSync(html) || !existsSync(text)) return null
+  return { html: readFileSync(html, 'utf8'), text: readFileSync(text, 'utf8') }
+}
+
 async function postIssue(slug, message) {
   const res = await fetch(`${MAIL_URL}/issue`, {
     method: 'POST',
@@ -196,6 +210,7 @@ async function postIssue(slug, message) {
       subject: message.subject,
       html: message.html,
       text: message.text,
+      ...(process.env.MAX_RECIPIENTS ? { maxRecipients: Number(process.env.MAX_RECIPIENTS) } : {}),
     }),
   })
   if (!res.ok) fail(`send failed (${res.status})`)
@@ -225,8 +240,11 @@ async function main() {
     }
     if (!meta.title) fail(`missing title for ${slug}`)
     const message = letter({ slug, title: meta.title, body: bodyAfterFrontmatter(raw) })
+    const custom = handBuilt(slug)
+    if (custom) Object.assign(message, custom)
     const result = await postIssue(slug, message)
     if (result.skipped) console.log(`already recorded ${slug}`)
+    else if (result.partial) console.log(`partial ${slug}: sent ${result.thisRun}, suppressed ${result.suppressed}, ${result.remaining} remain (${result.stopped}). Run again after the quota resets.`)
     else console.log(`sent ${slug} to ${result.recipients} active addresses in ${result.batches} batches`)
   }
 }

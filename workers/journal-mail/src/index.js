@@ -42,6 +42,38 @@ export default {
   },
 }
 
+const STOP_CODES = new Set(['E_DAILY_LIMIT_EXCEEDED', 'E_RATE_LIMIT_EXCEEDED'])
+
+async function record(env, slug, emails) {
+  if (!emails.length) return
+  const stamp = Date.now()
+  await env.FEEDHUB.batch(emails.map((email) => env.FEEDHUB.prepare('INSERT OR IGNORE INTO journal_letter_sent (slug, email, sent_at) VALUES (?1, ?2, ?3)').bind(slug, email.toLowerCase(), stamp)))
+}
+
+// Records each delivered (or suppressed) address as soon as its message is accepted, so a stop mid-batch never causes a resend.
+async function sendBatch(env, slug, batch, msg, tally) {
+  try {
+    await sendOne(env, { to: batch[0], bcc: batch.slice(1), subject: msg.subject, html: msg.html, text: msg.text })
+    await record(env, slug, batch)
+    return batch
+  } catch (err) {
+    if (err && STOP_CODES.has(err.code)) throw err
+    if (!err || err.code !== 'E_RECIPIENT_SUPPRESSED' || batch.length === 1) {
+      if (batch.length === 1 && err && err.code === 'E_RECIPIENT_SUPPRESSED') {
+        tally.suppressed += 1
+        await record(env, slug, batch)
+        return []
+      }
+      throw err
+    }
+    // A suppressed address rejects the whole message. Bisect to peel it off; rejected sends cost no quota.
+    const mid = Math.ceil(batch.length / 2)
+    const left = await sendBatch(env, slug, batch.slice(0, mid), msg, tally)
+    const right = await sendBatch(env, slug, batch.slice(mid), msg, tally)
+    return left.concat(right)
+  }
+}
+
 async function issue(env, msg) {
   const slug = String(msg.slug || '')
   if (!slug || slug.length > 180 || /[\/\\]/.test(slug) || slug.includes('..')) {
@@ -50,24 +82,40 @@ async function issue(env, msg) {
   await env.FEEDHUB.prepare(
     'CREATE TABLE IF NOT EXISTS journal_letters (slug TEXT PRIMARY KEY, sent_at INTEGER NOT NULL)',
   ).run()
+  await env.FEEDHUB.prepare(
+    'CREATE TABLE IF NOT EXISTS journal_letter_sent (slug TEXT NOT NULL, email TEXT NOT NULL, sent_at INTEGER NOT NULL, PRIMARY KEY (slug, email))',
+  ).run()
   const seen = await env.FEEDHUB.prepare('SELECT slug FROM journal_letters WHERE slug = ?1').bind(slug).first()
   if (seen) return Response.json({ ok: true, skipped: true })
   const rows = await env.FEEDHUB.prepare(
     "SELECT email FROM subscribers WHERE email_status = 'active' AND email IS NOT NULL AND length(trim(email)) > 0 ORDER BY email",
   ).all()
-  const emails = (rows.results || []).map((row) => row.email).filter((email) => typeof email === 'string' && email.includes('@'))
+  const done = await env.FEEDHUB.prepare('SELECT email FROM journal_letter_sent WHERE slug = ?1').bind(slug).all()
+  const doneSet = new Set((done.results || []).map((r) => String(r.email).toLowerCase()))
+  const all = (rows.results || []).map((row) => row.email).filter((email) => typeof email === 'string' && email.includes('@'))
+  const todo = all.filter((email) => !doneSet.has(email.toLowerCase()))
+  // Optional per-call cap so a daily Email Sending quota can be spread over several days.
+  const cap = Number.isInteger(msg.maxRecipients) && msg.maxRecipients > 0 ? msg.maxRecipients : Infinity
+  const tally = { suppressed: 0 }
+  let sent = 0
   let batches = 0
-  for (let i = 0; i < emails.length; i += BATCH) {
-    const batch = emails.slice(i, i + BATCH)
-    await sendOne(env, {
-      to: batch[0],
-      bcc: batch.slice(1),
-      subject: msg.subject,
-      html: msg.html,
-      text: msg.text,
-    })
-    batches += 1
+  let stopped = null
+  for (let i = 0; i < todo.length && sent < cap; i += BATCH) {
+    const batch = todo.slice(i, i + Math.min(BATCH, cap - sent))
+    try {
+      const delivered = await sendBatch(env, slug, batch, msg, tally)
+      batches += 1
+      sent += delivered.length
+    } catch (err) {
+      if (err && STOP_CODES.has(err.code)) { stopped = err.code; break }
+      throw err
+    }
   }
-  await env.FEEDHUB.prepare('INSERT INTO journal_letters (slug, sent_at) VALUES (?1, ?2)').bind(slug, Date.now()).run()
-  return Response.json({ ok: true, recipients: emails.length, batches })
+  const remaining = todo.length - sent - tally.suppressed
+  if (!stopped && remaining > 0 && sent >= cap) stopped = 'CAP_REACHED'
+  if (!stopped && remaining <= 0) {
+    await env.FEEDHUB.prepare('INSERT INTO journal_letters (slug, sent_at) VALUES (?1, ?2)').bind(slug, Date.now()).run()
+    return Response.json({ ok: true, recipients: sent + doneSet.size, thisRun: sent, suppressed: tally.suppressed, batches })
+  }
+  return Response.json({ ok: true, partial: true, stopped, thisRun: sent, suppressed: tally.suppressed, remaining, batches })
 }

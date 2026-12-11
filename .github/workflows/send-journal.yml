@@ -5,6 +5,15 @@ on:
     branches: [main]
     paths:
       - "src/content/blog/**"
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Journal post slug to mail (continues a partial send)
+        required: true
+      max_recipients:
+        description: Cap recipients for this run (Email Sending daily quota)
+        required: false
+        default: "200"
 
 concurrency:
   group: send-journal
@@ -26,4 +35,6 @@ jobs:
           JOURNAL_SEND: ${{ vars.JOURNAL_SEND }}
           BEFORE_SHA: ${{ github.event.before }}
           GITHUB_SHA: ${{ github.sha }}
+          SEND_SLUG: ${{ github.event.inputs.slug }}
+          MAX_RECIPIENTS: ${{ github.event.inputs.max_recipients }}
         run: node scripts/send-journal.mjs
