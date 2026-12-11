@@ -37,20 +37,21 @@ function frontmatter(text) {
 
 function changedPosts() {
   // Manual run: SEND_SLUG=<slug> mails that one post (workflow_dispatch).
-  // Renamed posts: the old slug keeps working as a dispatch alias.
-  const aliases = { 'on-funding-mechanisms-1': 'on-effective-funding-mechanisms-1' }
-  const requested = (process.env.SEND_SLUG || '').trim()
-  const only = aliases[requested] || requested
+  const only = (process.env.SEND_SLUG || '').trim()
   if (only) {
-    const hit = ['md', 'mdx'].map((ext) => `src/content/blog/${only}.${ext}`).find((f) => existsSync(f))
+    // A renamed post can still be dispatched under the slug its letter was mailed with.
+    const renamed = { 'on-funding-mechanisms-1': 'on-effective-funding-mechanisms-1' }
+    const candidates = [only, renamed[only]].filter(Boolean)
+    const hit = candidates.flatMap((n) => ['md', 'mdx'].map((ext) => `src/content/blog/${n}.${ext}`)).find((f) => existsSync(f))
     return hit ? [hit] : []
   }
   const before = process.env.BEFORE_SHA || ''
   const sha = process.env.GITHUB_SHA || 'HEAD'
   const range = before && !/^0+$/.test(before) ? [before, sha] : ['HEAD~1', 'HEAD']
+  // Detect renames (-M) so a renamed post shows as R, not A, and is not mailed as new.
   const names = execFileSync(
     'git',
-    ['diff', '--name-only', '--diff-filter=AM', ...range, '--', 'src/content/blog'],
+    ['diff', '--name-only', '-M', '--diff-filter=AM', ...range, '--', 'src/content/blog'],
     { encoding: 'utf8' },
   )
   return names
@@ -234,8 +235,15 @@ async function main() {
     return
   }
   for (const file of files) {
-    const slug = basename(file).replace(/\.(md|mdx)$/, '')
-    const raw = readFileSync(file, 'utf8')
+    // Renamed posts keep the slug their letter was first mailed under, so D1
+    // journal_letter_sent keeps skipping everyone who already got it.
+    const letterSlugs = { 'on-effective-funding-mechanisms-1': 'on-funding-mechanisms-1' }
+    const fileSlug = basename(file).replace(/\.(md|mdx)$/, '')
+    const slug = letterSlugs[fileSlug] || fileSlug
+    const postFile = ['md', 'mdx'].map((ext) => `src/content/blog/${fileSlug}.${ext}`).find((f) => existsSync(f))
+      || ['md', 'mdx'].map((ext) => `src/content/blog/${slug}.${ext}`).find((f) => existsSync(f))
+      || file
+    const raw = readFileSync(postFile, 'utf8')
     const meta = frontmatter(raw)
     if (meta.draft) {
       console.log(`skip draft ${slug}`)
