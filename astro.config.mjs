@@ -27,7 +27,43 @@ function rehypeCdnImages() {
         node.properties.decoding ??= 'async';
       }
     });
+    // Raw HTML written directly in Markdown (e.g. <figure><img src="/media/...">)
+    // is still a `raw` node here: rehype-raw only parses it later, after the
+    // user rehype plugins. Rewrite those <img> tags in place as well.
+    visit(tree, 'raw', (node) => {
+      if (typeof node.value === 'string' && /<img\b/i.test(node.value)) {
+        node.value = rewriteRawImgTags(node.value);
+      }
+    });
   };
+}
+
+/** Matches an <img ...> tag, allowing > inside quoted attribute values. */
+const RAW_IMG_TAG = /<img\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
+const RAW_SRC_ATTR = /(\ssrc\s*=\s*)(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i;
+
+function hasRawAttr(tag, name) {
+  return new RegExp(`\\s${name}\\s*=`, 'i').test(tag);
+}
+
+function rewriteRawImgTags(html) {
+  return html.replace(RAW_IMG_TAG, (tag) => {
+    const m = tag.match(RAW_SRC_ATTR);
+    if (!m) return tag;
+    const src = m[2] ?? m[3] ?? m[4];
+    if (typeof src !== 'string' || !isCdnManaged(src)) return tag;
+    let next = tag.replace(RAW_SRC_ATTR, (_all, prefix) => `${prefix}"${cdnImage(src, 1200)}"`);
+    const extras = [];
+    const srcset = cdnSrcset(src);
+    if (srcset && !hasRawAttr(next, 'srcset')) extras.push(`srcset="${srcset}"`);
+    if (!hasRawAttr(next, 'sizes')) extras.push('sizes="(max-width: 640px) 400px, (max-width: 1024px) 800px, 1200px"');
+    if (!hasRawAttr(next, 'loading')) extras.push('loading="lazy"');
+    if (!hasRawAttr(next, 'decoding')) extras.push('decoding="async"');
+    if (extras.length) {
+      next = next.replace(/\s*(\/?)>$/, (_all, slash) => ` ${extras.join(' ')}${slash ? ' /' : ''}>`);
+    }
+    return next;
+  });
 }
 
 /**
