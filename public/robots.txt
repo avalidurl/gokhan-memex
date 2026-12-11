@@ -35,7 +35,8 @@ Content-Signal: ai-train=yes, search=yes, ai-input=yes
 #   https://api.gokhanturhan.com/llms.txt
 #   https://api.gokhanturhan.com/apis.json
 # Feed
-#   https://gokhanturhan.com/rss.xml
+#   https://gokhanturhan.com/rss.xml (journal)
+#   https://blyg.gokhanturhan.com/feed.xml (blyg)
 
 Sitemap: https://gokhanturhan.com/sitemap-index.xml
 Sitemap: https://gokhanturhan.com/agentbounty/sitemap.xml

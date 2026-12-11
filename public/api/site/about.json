@@ -121,17 +121,17 @@
         },
         {
           "title": "Follow by RSS",
-          "lead": "One feed covers the whole site: the journal.",
+          "lead": "Two feeds: the journal at gokhanturhan.com and the Blyg at blyg.gokhanturhan.com.",
           "url": "https://gokhanturhan.com/about/follow-by-rss/",
           "tags": [],
           "steps": [
-            "Copy the feed address: https://gokhanturhan.com/rss.xml ( open it ).",
+            "Copy the feed address: https://gokhanturhan.com/rss.xml for the journal ( open it ), or https://blyg.gokhanturhan.com/feed.xml for the Blyg ( open it ).",
             "In your feed reader, choose Add feed or Subscribe and paste the address. Most readers also find it from https://gokhanturhan.com/ , because every page advertises it.",
             "Each item links to the post at gokhanturhan.com/journal/<slug>/ , with its date, description and tags."
           ],
           "rows": [],
           "notes": [
-            "Older product sites had their own feeds. Those products are now pages here, and this is the one feed to follow."
+            "Older product sites had their own feeds. Those products are now pages here; the journal feed covers them."
           ],
           "next": [
             {
@@ -449,8 +449,12 @@
           "steps": [],
           "rows": [
             {
-              "label": "RSS",
-              "value": "/rss.xml — the journal; the one feed for this site"
+              "label": "RSS (journal)",
+              "value": "/rss.xml — the journal"
+            },
+            {
+              "label": "RSS (blyg)",
+              "value": "blyg.gokhanturhan.com/feed.xml — the Blyg"
             },
             {
               "label": "Sitemap",

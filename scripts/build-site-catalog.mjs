@@ -116,7 +116,7 @@ const catalog = {
   ],
 }
 catalog.linkset[2].alternate = [{ href: `${SITE}/sitemap-index.xml`, type: 'application/xml' }]
-catalog.linkset[3].alternate = [{ href: `${SITE}/rss.xml`, type: 'application/rss+xml' }]
+catalog.linkset[3].alternate = [{ href: `${SITE}/rss.xml`, type: 'application/rss+xml' }, { href: 'https://blyg.gokhanturhan.com/feed.xml', type: 'application/rss+xml' }]
 writeBoth('.well-known/api-catalog', JSON.stringify(catalog) + '\n')
 
 for (const base of ['public', 'dist']) {

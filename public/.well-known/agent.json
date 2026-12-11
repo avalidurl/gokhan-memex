@@ -11,6 +11,7 @@
   "openapi": "https://api.gokhanturhan.com/openapi.json",
   "journal": "https://gokhanturhan.com/journal/",
   "rss": "https://gokhanturhan.com/rss.xml",
+  "blyg_rss": "https://blyg.gokhanturhan.com/feed.xml",
   "mcp": {
     "url": "https://api.gokhanturhan.com/mcp",
     "transport": "streamable-http",

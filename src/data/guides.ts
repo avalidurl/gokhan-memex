@@ -80,13 +80,13 @@ export const guides: Guide[] = [
   },
   {
     slug: 'follow-by-rss', quad: 'how-to', title: 'Follow by RSS',
-    lead: 'One feed covers the whole site: the journal.',
+    lead: 'Two feeds: the journal at gokhanturhan.com and the Blyg at blyg.gokhanturhan.com.',
     steps: [
-      'Copy the feed address: <code>https://gokhanturhan.com/rss.xml</code> (<a href="/rss.xml">open it</a>).',
+      'Copy the feed address: <code>https://gokhanturhan.com/rss.xml</code> for the journal (<a href="/rss.xml">open it</a>), or <code>https://blyg.gokhanturhan.com/feed.xml</code> for the Blyg (<a href="https://blyg.gokhanturhan.com/feed.xml">open it</a>).',
       'In your feed reader, choose <b>Add feed</b> or <b>Subscribe</b> and paste the address. Most readers also find it from <code>https://gokhanturhan.com/</code>, because every page advertises it.',
       'Each item links to the post at <code>gokhanturhan.com/journal/&lt;slug&gt;/</code>, with its date, description and tags.',
     ],
-    notes: ['Older product sites had their own feeds. Those products are now pages here, and this is the one feed to follow.'],
+    notes: ['Older product sites had their own feeds. Those products are now pages here; the journal feed covers them.'],
     next: [{ label: 'Journal', href: '/journal/' }, { label: 'Feeds and files', href: '/about/feeds-and-files/' }],
   },
   {
@@ -215,7 +215,8 @@ export const guides: Guide[] = [
     slug: 'feeds-and-files', quad: 'reference', title: 'Feeds and files',
     lead: 'Machine-readable files published by this site.',
     rows: [
-      ['RSS', '<a href="/rss.xml">/rss.xml</a> — the journal; the one feed for this site'],
+      ['RSS (journal)', '<a href="/rss.xml">/rss.xml</a> — the journal'],
+      ['RSS (blyg)', '<a href="https://blyg.gokhanturhan.com/feed.xml">blyg.gokhanturhan.com/feed.xml</a> — the Blyg'],
       ['Sitemap', '<a href="/sitemap-index.xml">/sitemap-index.xml</a> — every public, indexable page'],
       ['robots.txt', '<a href="/robots.txt">/robots.txt</a> — crawl rules; points at the sitemap'],
       ['llms.txt', '<a href="/llms.txt">/llms.txt</a> — summary for agents'],

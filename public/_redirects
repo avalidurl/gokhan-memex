@@ -1,4 +1,10 @@
 # Redirect old blog URLs (if needed)
+# Legacy feed URLs: both point at the journal feed.
+/blog/rss.xml /rss.xml 301
+/blog/rss.xml/ /rss.xml 301
+/journal/rss.xml /rss.xml 301
+/journal/rss.xml/ /rss.xml 301
+
 # Serve /blog/images/* as-is so the legacy /blog/* redirect below does not eat
 # image assets. Cloudflare Pages: first matching rule wins. Netlify-style "!"
 # prefix is not parsed; a 200 self-rewrite is the supported exemption pattern.

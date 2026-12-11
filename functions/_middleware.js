@@ -22,7 +22,8 @@ const DISCOVERY_LINK = [
   '</api/site/about.json>; rel="item"; type="application/json"',
   '</api/site/links.json>; rel="item"; type="application/json"',
   '</api/site/publishing.json>; rel="item"; type="application/json"',
-  '</rss.xml>; rel="alternate"; type="application/rss+xml"',
+  '</rss.xml>; rel="alternate"; type="application/rss+xml"; title="Journal"',
+  '<https://blyg.gokhanturhan.com/feed.xml>; rel="alternate"; type="application/rss+xml"; title="Blyg"',
 ].join(', ')
 
 function withDiscovery(response, url) {
