@@ -255,8 +255,8 @@ async function main() {
     if (custom) Object.assign(message, custom)
     const result = await postIssue(slug, message)
     if (result.skipped) console.log(`already recorded ${slug}`)
-    else if (result.partial) console.log(`partial ${slug}: sent ${result.thisRun}, suppressed ${result.suppressed}, ${result.remaining} remain (${result.stopped}). Run again after the quota resets.`)
-    else console.log(`sent ${slug} to ${result.recipients} active addresses in ${result.batches} batches`)
+    else if (result.partial) console.log(`partial ${slug}: sent ${result.thisRun}, suppressed ${result.suppressed}, ${result.remaining} remain (${result.stopped}). Run again to continue.`)
+    else console.log(`sent ${slug} to ${result.recipients} active addresses, one email each (${result.emails} this run)`)
   }
 }
 
