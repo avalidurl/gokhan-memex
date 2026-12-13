@@ -1,6 +1,8 @@
 const FROM = { email: 'newsletter@gokhanturhan.com', name: 'Journal by Gökhan Turhan' }
 const REPLY = 'contact@gokhan.vc'
-const BATCH = 50
+// Cloudflare counts To + Cc + Bcc together, max 50 per email. To is always the list address,
+// so each chunk carries at most 49 subscribers in Bcc and no subscriber address is visible.
+const BATCH = 49
 
 function denied(request, env) {
   const auth = request.headers.get('authorization') || ''
@@ -53,7 +55,7 @@ async function record(env, slug, emails) {
 // Records each delivered (or suppressed) address as soon as its message is accepted, so a stop mid-batch never causes a resend.
 async function sendBatch(env, slug, batch, msg, tally) {
   try {
-    await sendOne(env, { to: batch[0], bcc: batch.slice(1), subject: msg.subject, html: msg.html, text: msg.text })
+    await sendOne(env, { to: FROM.email, bcc: batch.filter((a) => a.toLowerCase() !== FROM.email), subject: msg.subject, html: msg.html, text: msg.text })
     await record(env, slug, batch)
     return batch
   } catch (err) {
