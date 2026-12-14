@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-labelledby="title desc">
+  <title id="title">Where Funding Flows, 2026</title>
+  <desc id="desc">A left-to-right flow diagram. On the left, a faded panel recalls the prime time of Gitcoin and Optimism retrogrants, when people became evaluators for public goods funding and developers raised capital at micro and macro levels, with a dashed branch to rounds hijacked by petty looters. An arrow leads to December 2026: liquidity from IPOs, which splits into three routes: funding platforms (grant-makers, grantors, evaluators), in-house grants by random collectives, and in-house grants by venture capital firms. Funding platforms split into evaluators who read first timers' and outsiders' proposals, reaching isolated talent, and evaluators who reach out through their social graphs, reaching builders in the network. Collectives reach both isolated talent and builders in the network; venture capital firms reach builders honoring a sacred cultural motif.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #faf9f6; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; letter-spacing: -0.02em; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 13.5px; font-weight: 400; fill: #475569; }
+      .tag { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; }
+      .era-head { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #4b5d5d; }
+      .era-text { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: #4b5d5d; }
+      .loot-text { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; font-weight: 500; fill: #555555; }
+      .node-text { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; font-weight: 600; fill: #134e4a; }
+      .node-sub { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 11.5px; font-weight: 400; fill: #3f5f5c; }
+      .src-text { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .out-text { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0f3d3a; }
+      .note { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #94a3b8; }
+      .edge { fill: none; stroke: #0f766e; stroke-width: 1.6; }
+      .edge-coll { fill: none; stroke: #5f8f8a; stroke-width: 1.6; stroke-dasharray: 6 3; }
+    </style>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-coll" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5f8f8a"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#888888"/>
+    </marker>
+    <marker id="arrow-era" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7f9797"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="640" rx="10"/>
+
+  <!-- Header -->
+  <text class="title" x="40" y="50">Where Funding Flows, 2026</text>
+  <text class="subtitle" x="40" y="72">From the Gitcoin and retrogrants era to IPO liquidity, and the routes it takes to builders.</text>
+
+  <!-- Left faded panel: earlier era -->
+  <rect x="20" y="100" width="200" height="500" rx="8" fill="#eef3f3" stroke="#b8c7c7" stroke-width="1"/>
+  <text class="tag" x="34" y="126" fill="#7f9797">EARLIER ERA</text>
+  <text class="era-head" x="34" y="148">Prime time: Gitcoin,</text>
+  <text class="era-head" x="34" y="166">Optimism retrogrants</text>
+
+  <rect x="34" y="190" width="172" height="84" rx="6" fill="#f7fafa" stroke="#9fb3b3" stroke-width="1.25"/>
+  <text class="era-text" x="120" y="216" text-anchor="middle">People become</text>
+  <text class="era-text" x="120" y="234" text-anchor="middle">evaluators for public</text>
+  <text class="era-text" x="120" y="252" text-anchor="middle">goods funding</text>
+
+  <line x1="120" y1="274" x2="120" y2="314" stroke="#7f9797" stroke-width="1.5" marker-end="url(#arrow-era)"/>
+
+  <rect x="34" y="318" width="172" height="84" rx="6" fill="#f7fafa" stroke="#9fb3b3" stroke-width="1.25"/>
+  <text class="era-text" x="120" y="344" text-anchor="middle">Developers raise</text>
+  <text class="era-text" x="120" y="362" text-anchor="middle">capital at micro and</text>
+  <text class="era-text" x="120" y="380" text-anchor="middle">macro levels</text>
+
+  <path d="M 120 402 L 120 462" fill="none" stroke="#888888" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+
+  <rect x="34" y="466" width="172" height="70" rx="6" fill="#f4f4f4" stroke="#888888" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <text class="loot-text" x="120" y="495" text-anchor="middle">Rounds hijacked</text>
+  <text class="loot-text" x="120" y="513" text-anchor="middle">by petty looters</text>
+
+  <!-- Era to 2026 -->
+  <line x1="220" y1="350" x2="234" y2="350" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+
+  <!-- Source: December 2026 -->
+  <rect x="240" y="300" width="112" height="100" rx="12" fill="#0f766e" stroke="#0f766e" stroke-width="1.5"/>
+  <text class="src-text" x="296" y="336" text-anchor="middle">December 2026:</text>
+  <text class="src-text" x="296" y="355" text-anchor="middle">liquidity</text>
+  <text class="src-text" x="296" y="374" text-anchor="middle">from IPOs</text>
+
+  <!-- Source to routes -->
+  <path class="edge" d="M 352 350 C 364 350, 362 160, 367 160" marker-end="url(#arrow-teal)"/>
+  <path class="edge" d="M 352 350 L 367 350" marker-end="url(#arrow-teal)"/>
+  <path class="edge" d="M 352 350 C 364 350, 362 530, 367 530" marker-end="url(#arrow-teal)"/>
+
+  <!-- Routes -->
+  <rect x="372" y="122" width="180" height="76" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text class="node-text" x="462" y="144" text-anchor="middle">Funding platforms</text>
+  <text class="node-sub" x="462" y="162" text-anchor="middle">(grant-makers,</text>
+  <text class="node-sub" x="462" y="176" text-anchor="middle">grantors,</text>
+  <text class="node-sub" x="462" y="190" text-anchor="middle">evaluators)</text>
+
+  <rect x="372" y="312" width="180" height="76" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text class="node-text" x="462" y="344" text-anchor="middle">In-house grants by</text>
+  <text class="node-text" x="462" y="362" text-anchor="middle">random collectives</text>
+
+  <rect x="372" y="492" width="180" height="76" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text class="node-text" x="462" y="524" text-anchor="middle">In-house grants by</text>
+  <text class="node-text" x="462" y="542" text-anchor="middle">venture capital firms</text>
+
+  <!-- Platforms to evaluator types -->
+  <path class="edge" d="M 552 160 C 558 160, 556 140, 558 140" marker-end="url(#arrow-teal)"/>
+  <path class="edge" d="M 552 160 C 558 160, 556 250, 558 250" marker-end="url(#arrow-teal)"/>
+
+  <rect x="562" y="104" width="214" height="72" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text class="node-text" x="669" y="126" text-anchor="middle">Evaluators who read</text>
+  <text class="node-sub" x="669" y="143" text-anchor="middle">first timers' and outsiders'</text>
+  <text class="node-sub" x="669" y="159" text-anchor="middle">proposals</text>
+
+  <rect x="562" y="214" width="214" height="72" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text class="node-text" x="669" y="244" text-anchor="middle">Evaluators who reach out</text>
+  <text class="node-sub" x="669" y="262" text-anchor="middle">through their social graphs</text>
+
+  <!-- Evaluators to outcomes -->
+  <path class="edge" d="M 776 140 L 798 140" marker-end="url(#arrow-teal)"/>
+  <path class="edge" d="M 776 250 L 798 250" marker-end="url(#arrow-teal)"/>
+
+  <!-- Collectives to both outcomes: routed under the evaluator boxes and up the right side -->
+  <path class="edge-coll" d="M 552 350 L 786 350 L 786 392 L 936 392 L 936 250 L 922 250" marker-end="url(#arrow-coll)"/>
+  <path class="edge-coll" d="M 936 250 L 936 140 L 922 140" marker-end="url(#arrow-coll)"/>
+  <circle cx="786" cy="350" r="3" fill="#5f8f8a"/>
+  <circle cx="936" cy="250" r="3" fill="#5f8f8a"/>
+
+  <!-- VC to motif -->
+  <path class="edge" d="M 552 530 L 792 530" marker-end="url(#arrow-teal)"/>
+
+  <!-- Outcomes -->
+  <rect x="804" y="110" width="112" height="60" rx="14" fill="#ccecea" stroke="#0f766e" stroke-width="1.5"/>
+  <text class="out-text" x="860" y="136" text-anchor="middle">Isolated</text>
+  <text class="out-text" x="860" y="153" text-anchor="middle">talent</text>
+
+  <rect x="804" y="220" width="112" height="60" rx="14" fill="#ccecea" stroke="#0f766e" stroke-width="1.5"/>
+  <text class="out-text" x="860" y="246" text-anchor="middle">Builders in</text>
+  <text class="out-text" x="860" y="263" text-anchor="middle">the network</text>
+
+  <rect x="790" y="496" width="140" height="68" rx="14" fill="#ccecea" stroke="#0f766e" stroke-width="1.5"/>
+  <text class="out-text" x="860" y="518" text-anchor="middle">Builders honoring</text>
+  <text class="out-text" x="860" y="535" text-anchor="middle">a sacred cultural</text>
+  <text class="out-text" x="860" y="552" text-anchor="middle">motif</text>
+
+  <!-- Legend -->
+  <line x1="40" y1="618" x2="70" y2="618" stroke="#5f8f8a" stroke-width="1.6" stroke-dasharray="6 3"/>
+  <text class="note" x="76" y="622" fill="#5f8f8a">from random collectives</text>
+
+  <text class="note" x="936" y="622" text-anchor="end">On Effective Funding Mechanisms 2</text>
+</svg>

@@ -15,6 +15,8 @@ const blog = defineCollection({
     draft: z.boolean().default(false),
     heroImage: z.string().optional(),
     heroImageAlt: z.string().optional(),
+    // Optional per-post share card (og:image / twitter:image); defaults to the generated /og/<slug>.png.
+    ogImage: z.string().optional(),
     readingTime: z.number().optional(),
     excerpt: z.string().optional(),
     originalUrl: z.string().optional(),

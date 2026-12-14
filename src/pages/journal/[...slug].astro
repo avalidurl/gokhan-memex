@@ -48,7 +48,8 @@ const docCategory = (post.data.category || 'JOURNAL').toUpperCase()
 const docDate = post.data.publishDate.toISOString().slice(0, 10)
 
 // Default Article schema - always present for SEO
-const ogImage = socialImage(`/og/${slug}.png`, 'https://gokhanturhan.com')
+const ogImagePath = post.data.ogImage || `/og/${slug}.png`
+const ogImage = socialImage(ogImagePath, 'https://gokhanturhan.com')
 const defaultArticleSchema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -87,7 +88,7 @@ const showLede = !!_desc && !_norm(post.body || '').startsWith(_desc.slice(0, 80
   title={plainPostTitle(post.data.title)}
   description={post.data.description}
   type="article"
-  image={`/og/${slug}.png`}
+  image={ogImagePath}
   canonicalURL={new URL(`/journal/${slug}/`, Astro.site).toString()}
   hideFooterSubscribe
 >
