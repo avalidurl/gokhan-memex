@@ -102,6 +102,13 @@
 /nvidia-vs-crypto /market-cap-tracker/ 301
 /nvidia-vs-crypto/ /market-cap-tracker/ 301
 
+# plaintext archive: the board's read API is static JSON (the worker is retired).
+/plaintext/api/v1/board /plaintext/api/v1/board.json 200
+/plaintext/api/v1/quote /plaintext/api/v1/quote.json 200
+/plaintext/api/v1/notice/1 /plaintext/api/v1/notice/1.json 200
+/plaintext/api/v1/notice/2 /plaintext/api/v1/notice/2.json 200
+/plaintext/api/v1/notice/3 /plaintext/api/v1/notice/3.json 200
+
 # Fallback for SPA-like behavior (not needed for static Astro but good to have)
 /* /404.html 404
 

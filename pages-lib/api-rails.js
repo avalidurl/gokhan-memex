@@ -18,7 +18,6 @@ const RAIL_HEADERS = [
 const RAILS = [
   ['/curb', 'curb.numetal.xyz', /^\/(v1|mcp|skill\.md|openapi\.json|llms\.txt|llms-full\.txt|\.well-known)(\/|$)/],
   ['/ishtar', 'api.ishtar.numetal.xyz', /^\/(api|health|mcp|skill|openapi\.json|llms\.txt|llms-full\.txt|\.well-known)(\/|$)/],
-  ['/plaintext', 'plaintext.numetal.xyz', /^\/(api|mcp|feed\.xml)(\/|$)/],
   // Public numetal.xyz/fees/data is a bulk redirect. The site already reaches
   // the fee JSON through the NUMETAL service binding. Use that same binding.
   ['/numetal', 'numetal.xyz', /^\/(fees\/data|fees\/events|api)(\/|$)/, 'NUMETAL'],
@@ -68,7 +67,6 @@ export async function proxyRail(request, env, { host, rest, service }, { search 
 // probe of one cheap, free JSON read on that rail.
 const HEALTH_PROBES = {
   curb: '/curb/v1/offers',
-  plaintext: '/plaintext/api/v1/board',
   numetal: '/numetal/fees/data',
   status: '/status/status.json',
 }
@@ -103,14 +101,44 @@ function wantsJson(request, url) {
   return accept.includes('application/json') && !accept.includes('text/html')
 }
 
+// plaintext is closed and archived. Its read API is static JSON under
+// /plaintext/ on this site; the plaintext-site worker is no longer called.
+const PLAINTEXT_STATIC = /^\/plaintext\/(api\/v1\/(?:board|quote|notice\/\d+)|feed\.xml)\/?$/
+
+async function plaintextArchive(request, env, url) {
+  if (url.pathname.replace(/\/$/, '') === '/plaintext/health') {
+    if (!['GET', 'HEAD'].includes(request.method)) return null
+    const res = await env.ASSETS.fetch(new Request(new URL('/plaintext/api/v1/board.json', `https://${API_HOST}`)))
+    const ok = res.status === 200
+    try { await res.body?.cancel() } catch {}
+    return Response.json(
+      { ok, service: 'plaintext', archived: true, time: new Date().toISOString(), source: '/plaintext/api/v1/board.json' },
+      { status: ok ? 200 : 503, headers: { ...NO_STORE, ...CORS } },
+    )
+  }
+  const m = url.pathname.match(PLAINTEXT_STATIC)
+  if (!m) return null
+  if (!['GET', 'HEAD'].includes(request.method)) {
+    return Response.json({ ok: false, error: 'plaintext is closed to new posts' }, { status: 410, headers: { ...NO_STORE, ...CORS } })
+  }
+  const file = m[1].endsWith('.xml') ? m[1] : `${m[1]}.json`
+  const res = await env.ASSETS.fetch(new Request(new URL(`/plaintext/${file}`, `https://${API_HOST}`), { method: request.method }))
+  const headers = new Headers(res.headers)
+  headers.set('access-control-allow-origin', '*')
+  return new Response(res.body, { status: res.status, headers })
+}
+
 /**
  * Answer one API-host path, or return null so the caller falls through.
  * Covers the rails, the synthesized health checks, and the HeartBench JSON view.
  */
 export async function routeRail(request, env) {
   const url = new URL(request.url)
-  const health = url.pathname.match(/^\/(curb|plaintext|numetal|status)\/health\/?$/)
+  const health = url.pathname.match(/^\/(curb|numetal|status)\/health\/?$/)
   if (health && ['GET', 'HEAD'].includes(request.method)) return synthHealth(request, env, health[1])
+
+  const archived = await plaintextArchive(request, env, url)
+  if (archived) return archived
 
   if (url.pathname.replace(/\/$/, '') === '/ishtar/api/heartbench/view' && request.method === 'GET' && wantsJson(request, url)) {
     const res = await proxyRail(request, env, matchRail('/ishtar/api/heartbench'), { search: '' })

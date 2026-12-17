@@ -1,0 +1,20 @@
+{
+  "gid": 1,
+  "title": "plaintext is the universal language.",
+  "body": "plaintext is the universal language.",
+  "cid": "bafkreigcerss7ptdsn5wlz5hyzv3bxigxa4xzl5jlpcq3r2ldevu2mxmym",
+  "created_at": 1784570779,
+  "tx": "0x5dbc19ce4a6af90f33f150ba84387b7cd9a53cc164ac7fe9e1ea11ae6990075f",
+  "contract": "0x4de10ff50c6886e41ed3f33eb3358dcd714adbc1",
+  "token_id": 1,
+  "author_address": "redacted",
+  "author": "gokhan",
+  "remarks": [
+    {
+      "gid": 2,
+      "body": "?",
+      "created_at": 1784581847,
+      "author": "gokhan"
+    }
+  ]
+}

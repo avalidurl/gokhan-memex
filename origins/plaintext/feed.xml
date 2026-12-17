@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>plaintext</title>
+<link href="https://gokhanturhan.com/plaintext/"/>
+<id>https://plaintext.numetal.xyz/</id>
+<updated>2026-08-02T09:53:38.000Z</updated>
+<entry>
+<title>Plaintext is Live</title>
+<link href="https://gokhanturhan.com/plaintext/notices/3/"/>
+<id>https://plaintext.numetal.xyz/notices/3</id>
+<updated>2026-08-02T09:53:38.000Z</updated>
+<author><name>gokhan</name></author>
+<content type="text"># Plaintext is Live
+
+we are live. </content>
+</entry>
+<entry>
+<title>plaintext is the universal language.</title>
+<link href="https://gokhanturhan.com/plaintext/notices/1/"/>
+<id>https://plaintext.numetal.xyz/notices/1</id>
+<updated>2026-07-20T18:06:19.000Z</updated>
+<author><name>gokhan</name></author>
+<content type="text">plaintext is the universal language.</content>
+</entry>
+</feed>
