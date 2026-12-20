@@ -2,8 +2,29 @@
   "name": "Journal",
   "url": "https://gokhanturhan.com/journal/",
   "rss": "https://gokhanturhan.com/rss.xml",
-  "count": 80,
+  "count": 81,
   "posts": [
+    {
+      "slug": "on-the-solopreneurs-stack-1",
+      "title": "On the Solopreneur's Stack 1",
+      "description": "Why solo builders should not be nerdsniped by FLOSS product hypes, and how file-over-app, open weights, and hybrid rails let a generalist become their own bespoke, sandboxed stack.",
+      "published": "2026-12-20",
+      "updated": null,
+      "category": "writing",
+      "tags": [
+        "solopreneur",
+        "floss",
+        "open-source",
+        "open-weights",
+        "file-over-app",
+        "obsidian",
+        "roam-research",
+        "notion",
+        "hybrid-systems"
+      ],
+      "url": "https://gokhanturhan.com/journal/on-the-solopreneurs-stack-1/",
+      "body": "\nIf you are a solo builder, developer, entrepreneur or a generalist with or without any [T-shape](https://en.wikipedia.org/wiki/T-shaped_skills), you shall not be “[nerdsniped](https://xkcd.com/356/)” by not-so-secure [FLOSS](https://en.wikipedia.org/wiki/Free_and_open-source_software) product hypes at all times. That is, FLOSS, and open source and [open weights](https://opensource.org/ai/open-weights), pardon the tautologies in this paragraph, are basically the freely accessible building blocks of civilization into both the present and long future timeliness, that is [the long now](https://longnow.org/) in meta-aggregate understanding of all the scenarios.\n\n<figure>\n<img src=\"/media/solopreneur-stack-1/diagram-3-becoming-your-own-system.png\" alt=\"Becoming your own system: a left-to-right diagram. On the left, FLOSS primitives (free / open source, open weights, acqui-hired or hacked to default) and hybrid rails (Visa, permissioned RWA atop Ethereum, Securitize, Chainlink CRE) both feed a highlighted central box, “your own bespoke, sandboxed stack”. From it, arrows lead to your own Palantir, your own Ramp, your own 37signals, your own Anduril, and your own Linux, with a dashed arrow to a note: settles onto any paid layer, retains privacy and sandboxing.\" width=\"2400\" height=\"2134\" loading=\"lazy\">\n<figcaption><em>Becoming your own system. FLOSS primitives and hybrid rails compose into a bespoke, sandboxed stack that can settle onto any paid layer while keeping privacy and sandboxing. The names on the right are admiring shorthands for what a solo builder can build at their own scale: “your own Palantir” for bringing scattered data into one clear operational picture; “your own Ramp” for disciplined, automated control of spending and treasury; “your own 37signals” for calm, self-owned software made with craft; “your own Anduril” for sovereign, mission-grade autonomy over one’s own tools and infrastructure; and “your own Linux” for a composable open foundation others can build on. They describe archetypes, not any affiliation with or endorsement by their owners.</em></figcaption>\n</figure>\n\nIt is highly probable that you are not able to find your best flow into production as well as productivity because of user-interface related issues. For instance, in the past I was alright working in [Roam Research](https://roamresearch.com/) because bi-directionality by blocks was exactly what I needed with not-so-schooled self-paced technical learning process. [Obsidian](https://obsidian.md/) was literally a good-shaped box that I could not penetrated when it came to composability even though I preferred the latter’s founders seminal [file-over-app](https://stephango.com/file-over-app) approach which guided me ever since in anything I do when it comes to anything from personal workspace planning to experimental product building.\n\nIn the meantime, I tried all paid and free, if not premium, alternatives in cloud storage, e-mail services, messaging platforms, social media platforms, value transfer and transactions to name a few generic domains. Every one of these had a feature to offer and the avid generalists appropriated these into well-working products. Today, you can have a perfectly working team workspace with only [Notion](https://www.notion.com/) & [Slack](https://slack.com/) & [Grok bot](https://grok.com/product/bot) team plans on the surface whereas you can go fully private inference and accountless messaging via open weights in the most [abliterated](https://huggingface.co/blog/mlabonne/abliteration) sense either on bare metal service offering privacy cloud infrastructures or on your own hardware broadcasting in a bunker within a bunker somewhere on the Bible Belt or your own private isle of any nature. The Earth is large and we’ll have larger Earths thanks to these entangling between what is open source and that which is proprietary.\n\nSome will protest namedropping applications, platforms or overall solutions; others will do the same reminding of the proper corporate maintenance of the ultimate premia: I like the best of the both worlds because using products that are FLOSS which either are acqui-hired or hacked to default; or initially hybrid systems ([VISA](https://www.visa.com/en-us), permissioned RWA verticals atop [Ethereum](https://ethereum.org/), [Securitize](https://securitize.io/), [Chainlink runtime environment](https://chain.link/chainlink-runtime-environment) etc.) all teach you how to become your own [Palantir](https://www.palantir.com/), or [Ramp](https://ramp.com/), or [37Signals](https://37signals.com/), or [Anduril](https://www.anduril.com/), or [Linux](https://www.kernel.org/). All of these have bespoke systems that can settle down into any paid layer yet retain privacy and sandboxing.\n\nFanatics cannot be geniuses but geniuses can unearth their skills that would bring in fans even for the nichést rail or product.\n"
+    },
     {
       "slug": "on-effective-funding-mechanisms-2",
       "title": "On Effective Funding Mechanisms 2",
