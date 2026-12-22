@@ -13,12 +13,11 @@ import {
   publications,
   skillGroups,
 } from '@/data/cv'
+import { works, workByTitle } from '@/data/works'
 
 const site = Astro.site ?? new URL('https://gokhanturhan.com')
 const jsonLd = cvJsonLd(site)
-const description =
-  `${cvMeta.name} — ${cvMeta.title}. ${cvMeta.tagline.slice(0, 155)}…`
-import { works, workByTitle } from '@/data/works'
+const description = cvMeta.description
 const ORG_PAGE: Record<string, string> = { 'Gökhan Ventures': '/gokhan-vc/', Numetal: '/numetal/' }
 const thesis = works.find((w) => w.kind === 'Academic' && /Media Laboratories/.test(w.title))
 const pubRows: { label: string; href?: string; meta?: string }[] = [

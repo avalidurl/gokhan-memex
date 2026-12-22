@@ -636,6 +636,13 @@ body.register .reg-foot .reg-fine {
   gap: 0.15rem 0;
   line-height: 1.4;
 }
+/* Keep each slash with the link before it, so a wrapped row never starts with "/". */
+body.register .reg-foot .reg-item {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex: none;
+}
 body.register .reg-foot .reg-dot { padding: 0 0.2rem; }
 @media (max-width: 680px) {
   body.register .reg-foot .cx-r a {
