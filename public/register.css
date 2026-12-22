@@ -572,12 +572,7 @@ body.register .reg-foot .cx.foot { margin: 0; }
 body.register .reg-foot .cx.foot .cx-r > :last-child { font-family: var(--read); font-size: 16px; letter-spacing: .02em; }
 body.register .reg-foot .cx.foot .reg-channels, body.register .reg-foot .cx.foot .reg-fine { margin: 0; display: inline; }
 
-/* Header nav: Index reads Home, Blog reads Journal, on hover and keyboard focus. */
-.nav-swap .sw-b { display: none; }
-.nav-swap:hover .sw-a, .nav-swap:focus-visible .sw-a { display: none; }
-.nav-swap:hover .sw-b, .nav-swap:focus-visible .sw-b { display: inline; }
-
-/* Blyg sits beside Blog. The note stays off until hover or focus, and stays visible in the open phone menu. */
+/* Blyg sits beside Journal. The note stays off until hover or focus, and stays hidden in the open phone menu. */
 .reg-bar nav a.nav-note { position: relative; }
 .nav-pop {
   display: none;

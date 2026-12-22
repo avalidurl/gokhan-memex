@@ -533,7 +533,7 @@ body.register .reg-id h1 { font-size: var(--step-title); }
 body.register.is-home .reg-id h1,
 body.home .reg-id h1 { font-size: var(--step-display); }
 
-.cx-h h2,
+body.register main .cx-h h2,
 .reg-foot .cx-h h2 {
   margin: 0 !important;
   padding: 0.6rem 0 0.6rem 1rem;
@@ -693,7 +693,7 @@ body.register .reg-foot .reg-dot { padding: 0 0.2rem; }
   width: auto;
   height: auto;
   border: 1px solid var(--line);
-  cursor: default;
+  cursor: zoom-out;
 }
 .lightbox-close {
   position: fixed;

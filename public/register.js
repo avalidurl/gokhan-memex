@@ -248,7 +248,9 @@ document.querySelectorAll("details").forEach(function (details) {
   var open = false;
 
   function focusables() {
-    return [closeBtn, img].filter(Boolean);
+    return [closeBtn].filter(function (el) {
+      return el && typeof el.focus === "function" && el.tabIndex >= 0;
+    });
   }
 
   function setPageInert(inert) {
@@ -309,7 +311,7 @@ document.querySelectorAll("details").forEach(function (details) {
     closeBox();
   });
   box.addEventListener("click", function (event) {
-    if (event.target === box) closeBox();
+    if (event.target === box || event.target === img) closeBox();
   });
   document.addEventListener("keydown", function (event) {
     if (!open) return;
