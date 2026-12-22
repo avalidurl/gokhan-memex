@@ -506,7 +506,8 @@ body.register .es .prose:not(.ported) :where(p, li) { font-size: 18px; line-heig
 .es .cx-r a.nm:hover { text-decoration: underline; }
 .es .body { max-width: 68ch; }
 .es .file { max-width: 68ch; }
-.es .file :where(h1) { display: none; }
+.es .file :where(h1),
+.es .prose.file > h2:first-child { display: none; }
 @media (max-width: 640px) { .es { padding: 16px 20px 40px; } .es .grid { grid-template-columns: 1fr; } }
 body.register main a.tg, a.tg { color: var(--ink); text-decoration: none; }
 body.register main a.tg:hover, a.tg:hover { background: var(--ink); color: var(--paper); }
@@ -655,17 +656,17 @@ body.register .tag-more {
 }
 body.register .tag-clamp.is-clamped > .tag-more { display: inline-flex; }
 body.register .tag-more::before {
-  content: "▸";
-  color: var(--mark);
-  font-family: var(--sans);
-  font-weight: 400;
-  font-size: 1.05rem;
-  font-style: normal;
-  line-height: 1;
-  letter-spacing: 0;
-  text-transform: none;
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--mark);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-body.register .tag-clamp.is-open > .tag-more::before { content: "▾"; }
+body.register .tag-clamp.is-open > .tag-more::before {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 body.register .tag-more:focus-visible {
   outline: 2px solid var(--ikb);
   outline-offset: 2px;
@@ -1009,7 +1010,7 @@ body.register main .snap-t > :is(.table-desk, .table-wrap) { margin: 0; border: 
 body.register main .snap-t > .table-desk.is-wide { border: 1px solid var(--ink); }
 body.register main .snap-t > .table-desk:not(.is-small) > .table-desk-bar { border-bottom: 1px solid var(--hair); }
 
-/* Disclosure markers: ▸ closed, ▾ open. Color is var(--mark). No rotation; the glyph swaps. */
+/* Disclosure markers: chevron SVGs, closed pointing right, open pointing down. */
 details.cx.fold > summary.cx-h,
 body.register main details > summary {
   cursor: pointer;
@@ -1033,25 +1034,20 @@ body.register main details > summary::after {
 
 details.cx.fold > summary.cx-h::before,
 body.register main details > summary::before,
-body.register .hcoll::before,
-body.register #reg-menu::before {
-  content: "▸";
+body.register .hcoll::before {
+  content: "";
   display: inline-block;
-  width: 1.1em;
+  width: 0.75rem;
+  height: 0.75rem;
   flex: none;
-  color: var(--mark);
-  font-family: var(--sans);
-  font-weight: 400;
-  font-size: 1.05rem;
-  font-style: normal;
-  line-height: 1;
-  letter-spacing: 0;
-  text-transform: none;
+  background: var(--mark);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 details.cx.fold > summary.cx-h::before {
   align-self: center;
-  padding: 0 2px 0 8px;
+  margin: 0 2px 0 8px;
 }
 
 body.register main details:not(.cx) > summary::before,
@@ -1062,9 +1058,9 @@ body.register main details:not(.cx) > summary::before,
 
 details.cx.fold[open] > summary.cx-h::before,
 body.register main details[open] > summary::before,
-body.register .hcoll[aria-expanded="true"]::before,
-body.register #reg-menu[aria-expanded="true"]::before {
-  content: "▾";
+body.register .hcoll[aria-expanded="true"]::before {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* Heading-collapse buttons: glyph via ::before, not +/- text. */
@@ -1098,11 +1094,12 @@ body.register #reg-menu:focus-visible {
 }
 
 body.register #reg-menu {
-  gap: 0.15rem;
+  gap: 0.35rem;
 }
-body.register #reg-menu::before {
-  font-size: 0.95rem;
-}
+body.register #reg-menu .menu-icon { display: block; flex: none; }
+body.register #reg-menu .menu-icon-close { display: none; }
+body.register #reg-menu[aria-expanded="true"] .menu-icon-open { display: none; }
+body.register #reg-menu[aria-expanded="true"] .menu-icon-close { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   details.cx.fold > summary.cx-h,

@@ -16,8 +16,12 @@
     '.hcoll{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;' +
     'width:1.25em;height:1.25em;margin-right:.32em;vertical-align:baseline;color:var(--red,#e10600);font-size:1.05rem;' +
     'line-height:1;position:relative}' +
-    '.hcoll::before{content:"▾";display:inline-block;width:1.1em;color:var(--red,#e10600);font-weight:400}' +
-    '.hcoll[aria-expanded="false"]::before{content:"▸"}' +
+    '.hcoll::before{content:"";display:inline-block;width:0.7em;height:0.7em;background:currentColor;' +
+    '-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M6 9l6 6 6-6%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/contain no-repeat;' +
+    'mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M6 9l6 6 6-6%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/contain no-repeat}' +
+    '.hcoll[aria-expanded="false"]::before{' +
+    '-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M9 6l6 6-6 6%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/contain no-repeat;' +
+    'mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M9 6l6 6-6 6%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/contain no-repeat}' +
     '.hcoll::after{content:attr(data-tip);position:absolute;left:0;top:135%;white-space:nowrap;' +
     'background:var(--ink,#0a0a0a);color:var(--paper,#ffffff);font:500 10px/1.4 var(--font-data,ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace);letter-spacing:.03em;' +
     'padding:3px 7px;border-radius:0;opacity:0;pointer-events:none;transition:opacity .1s;z-index:9999}' +

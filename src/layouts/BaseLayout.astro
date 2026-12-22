@@ -55,15 +55,16 @@ const nav = [
   { name: 'About', href: '/about/', on: path.startsWith('/about') },
   { name: 'Links', href: '/links/', on: path.startsWith('/links') },
   { name: 'CV', href: '/cv/', on: path.startsWith('/cv') },
-  { name: 'Index', href: '/', on: path === '/', hover: 'Home' },
+  { name: 'Index', href: '/', on: path === '/' },
   { name: 'Products', href: '/products/', on: path.startsWith('/products') },
   { name: 'Publishing', href: '/publishing/', on: path.startsWith('/publishing') },
   { name: 'Raises', href: '/raises/', on: path.startsWith('/raises') },
   { name: 'Agents', href: '/agents/', on: path.startsWith('/agents') },
   { name: 'Substack', href: 'https://gokhan.substack.com/', external: true },
-  { name: 'Blog', href: '/journal/', on: path.startsWith('/journal') || path.startsWith('/archive') || path.startsWith('/writing'), hover: 'Journal' },
+  { name: 'Journal', href: '/journal/', on: path.startsWith('/journal') || path.startsWith('/archive') || path.startsWith('/writing') },
   { name: 'Blyg', href: 'https://blyg.gokhanturhan.com/', external: true, note: 'BLYG is not the main BLOG' },
 ]
+const isHome = path === '/'
 
 const docSection = pathname.split('/').filter(Boolean)[0] ?? ''
 const docMap: Record<string, string> = {
@@ -215,24 +216,22 @@ const tableDeskVersion = createHash('sha256')
         personSchema,
       ],
     })} />
-    <link rel="stylesheet" href="/register.css?v=20261122-blyg" />
+    <link rel="stylesheet" href="/register.css?v=20261222-audit" />
     <link rel="stylesheet" href={`/notes-skin.css?v=${skinVersion}`} />
   </head>
 
-  <body class="register">
+  <body class:list={['register', isHome && 'is-home']}>
     <a class="skip" href="#main">Skip to the content</a>
     <div class="nav-wrap">
       <div class="reg-bar" id="reg-bar">
         <a class="home" href="/">Gökhan Turhan</a>
         <nav id="reg-nav" aria-label="Sections">
           {nav.map((item) => (
-            item.hover
-              ? <a href={item.href} class="nav-swap" aria-current={item.on ? 'page' : 'false'} aria-label={`${item.name} (${item.hover})`}><span class="sw-a" aria-hidden="true">{item.name}</span><span class="sw-b" aria-hidden="true">{item.hover}</span></a>
-              : item.note
-                ? <a href={item.href} class="nav-note" target="_blank" rel="noopener noreferrer" aria-describedby="blyg-note">{item.name}<span class="nav-pop" id="blyg-note" role="tooltip">{item.note}</span></a>
-                : item.external
-                  ? <a href={item.href} target="_blank" rel="noopener noreferrer">{item.name}</a>
-                  : <a href={item.href} aria-current={item.on ? 'page' : 'false'}>{item.name}</a>
+            item.note
+              ? <a href={item.href} class="nav-note" target="_blank" rel="noopener noreferrer" aria-describedby="blyg-note">{item.name}<span class="nav-pop" id="blyg-note" role="tooltip">{item.note}</span></a>
+              : item.external
+                ? <a href={item.href} target="_blank" rel="noopener noreferrer">{item.name}</a>
+                : <a href={item.href} aria-current={item.on ? 'page' : 'false'}>{item.name}</a>
           ))}
         </nav>
         <div class="reg-tools">
@@ -245,7 +244,15 @@ const tableDeskVersion = createHash('sha256')
               <path fill="currentColor" d="M15.2 2.4a8.8 8.8 0 1 0 6.4 14.8A8.2 8.2 0 0 1 15.2 2.4z"></path>
             </svg>
           </button>
-          <button type="button" class="reg-menu" id="reg-menu" aria-expanded="false" aria-controls="reg-nav" aria-label="Open menu">Menu</button>
+          <button type="button" class="reg-menu" id="reg-menu" aria-expanded="false" aria-controls="reg-nav" aria-label="Open menu">
+            <svg class="menu-icon menu-icon-open" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+            <svg class="menu-icon menu-icon-close" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+            <span class="reg-menu-label">Menu</span>
+          </button>
         </div>
       </div>
     </div>
@@ -253,7 +260,9 @@ const tableDeskVersion = createHash('sha256')
       <header class="mast">
         <div class="reg-id">
           <div>
-            <h1><a href="/">Gökhan Turhan</a></h1>
+            {isHome
+              ? <h1><a href="/">Gökhan Turhan</a></h1>
+              : <p class="reg-name"><a href="/">Gökhan Turhan</a></p>}
             <p class="reg-role">full-stack builder · generalist solopreneur · conceptual artist</p>
           </div>
           <p class="reg-doc"><b>{docNo}</b><span> · {docRev}</span></p>
@@ -266,7 +275,7 @@ const tableDeskVersion = createHash('sha256')
 
       <footer class="reg-foot">
         <details class="cx foot fold" open aria-label="Site footer">
-          <summary class="cx-h"><b>Reach</b><span>elsewhere and site files</span></summary>
+          <summary class="cx-h"><h2>Reach</h2><span>elsewhere and site files</span></summary>
           <div class="cx-r"><span>Channels</span><span class="reg-channels">
             <a href="https://x.com/goekhan">X</a><span class="reg-dot">/</span>
             <a href="https://t.me/goekhanturhan">Telegram</a><span class="reg-dot">/</span>
@@ -289,11 +298,6 @@ const tableDeskVersion = createHash('sha256')
           </span></div>
           <div class="cx-r"><span>Site files</span><span class="reg-fine">
             <a href="/sitemap-index.xml">Sitemap</a><span class="reg-dot">/</span>
-            <a href="/robots.txt">robots.txt</a><span class="reg-dot">/</span>
-            <a href="/llms.txt">llms.txt</a><span class="reg-dot">/</span>
-            <a href="/api/apis.json">apis.json</a><span class="reg-dot">/</span>
-            <a href="/api/openapi.json">openapi.json</a><span class="reg-dot">/</span>
-            <a href="/llms-full.txt">llms-full.txt</a><span class="reg-dot">/</span>
             <a href="/rss.xml">RSS (journal)</a><span class="reg-dot">/</span>
             <a href="https://blyg.gokhanturhan.com/feed.xml">RSS (blyg)</a>
           </span></div>
@@ -304,30 +308,18 @@ const tableDeskVersion = createHash('sha256')
     <!-- Offline Status Indicator -->
     <OfflineStatus />
     
-    <!-- Lightbox for images - click to enlarge -->
-    <div id="lightbox" style="display:none;position:fixed;inset:0;background:var(--paper);z-index:9999;cursor:zoom-out;overflow:auto" onclick="this.style.display='none'">
-      <img id="lightbox-img" style="max-width:95%;max-height:95%;margin:auto;display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:2px solid var(--ink)" />
-      <span style="position:fixed;top:20px;right:30px;color:var(--ink);font-size:40px;cursor:pointer">&times;</span>
+    <!-- Lightbox for journal images. Opened from a keyboard-accessible trigger. -->
+    <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+      <button type="button" class="lightbox-close" aria-label="Close image">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </button>
+      <img id="lightbox-img" alt="" />
+      <p id="lightbox-caption" class="sr-only"></p>
     </div>
-    <script is:inline>
-      document.addEventListener('DOMContentLoaded', () => {
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-        document.querySelectorAll('article img, .prose img').forEach(img => {
-          img.style.cursor = 'zoom-in';
-          img.addEventListener('click', (e) => {
-            e.preventDefault();
-            lightboxImg.src = img.src;
-            lightbox.style.display = 'block';
-          });
-        });
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') lightbox.style.display = 'none';
-        });
-      });
-    </script>
     <!-- Collapsible article headings (blog/journal only; no-ops elsewhere). -->
-    <script is:inline src="/register.js?v=20261128-skin" defer></script>
+    <script is:inline src="/register.js?v=20261222-audit" defer></script>
     <script is:inline src={`/blog-collapse.js?v=${collapseVersion}`} defer></script>
     <script is:inline src={`/table-desk.js?v=${tableDeskVersion}`} defer></script>
   </body>
