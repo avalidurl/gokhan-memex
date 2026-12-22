@@ -14,17 +14,17 @@ const iso = (d: Date | string) => new Date(d).toISOString().slice(0, 10)
 
 <BaseLayout
   title="Gökhan Turhan"
-  description="Full-stack builder—one person, a fleet of agents. aligning incentives ~ self recursive wetware prologue"
+  description="Full-stack builder working with a fleet of agents on funding mechanisms, agent communication, and compute."
 >
   <div class="es">
     <section id="index" data-doc="MX-001">
-      <p style="margin: 1.15rem 0 0; font-size: 0.95rem; color: var(--dim);">Current areas of interest: Model Welfare, Space Datacenters, Agentic Value Transfers, Epistemic Tooling, S-Risk</p>
+      <p style="margin: 1.15rem 0 0; font-size: 1rem; color: var(--dim);">Current areas of interest: Model Welfare, Space Datacenters, Agentic Value Transfers, Epistemic Tooling, S-Risk</p>
       <div class="prose sheet-copy">
         <p>I am a generalist focusing on AGI, effective funding mechanisms, deep tech re global priorities and field building. I have a degree in American (BA) and Comparative Literature (MA) with a focus on longterm archives in the outer space. I have also published as a scholar, poet, and a conceptual writer, and am a practising conceptual artist with a focus on agentic personalities, sound art and textuality. I have worked as an academic, tutor, product manager, project coordinator, simultaneous translator, client success manager, media planner and communications professional over two decades. I am currently invested in bettering funding mechanisms, agentic communication rails, superforecasting, emerging verticals around compute and datacenters. I also volunteered for conflict resolution across several continents and organizations for about a decade and am willing to contribute to any causes I deem a global priority.</p>
       </div>
 
       <details class="cx fold" open>
-        <summary class="cx-h"><b>Products</b><span>main products first</span><span><a href="/products/">all projects &amp; products</a></span></summary>
+        <summary class="cx-h"><h2>Products</h2></summary>
         <a class="reg" href="https://gokhanturhan.com/notes-api">
           <span class="name">Notes API</span>
           <span class="what">Finds the community notes already written about a claim</span>
@@ -64,7 +64,7 @@ const iso = (d: Date | string) => new Date(d).toISOString().slice(0, 10)
       <a class="more" href="/products/">All projects &amp; products</a>
 
       <details class="cx fold" open>
-        <summary class="cx-h"><b>New</b><span>hobby and personal, this season</span></summary>
+        <summary class="cx-h"><h2>Recent work</h2></summary>
         <a class="reg" href="/turkish-art-blob/#concept">
           <span class="name">Turkish Art Blob</span>
           <span class="what">A speaking sculpture for art memory. Turkish or English, cited, no face.</span>
@@ -78,7 +78,7 @@ const iso = (d: Date | string) => new Date(d).toISOString().slice(0, 10)
       </details>
 
       <details class="cx fold" open>
-        <summary class="cx-h"><b>Latest</b><span><a href="/journal/">journal</a></span></summary>
+        <summary class="cx-h"><h2>Latest</h2></summary>
         {latest.map((post) => (
           <a class="file" href={`/journal/${entrySlug(post)}/`}>
             <span class="dt">{iso(post.data.publishDate)}</span>

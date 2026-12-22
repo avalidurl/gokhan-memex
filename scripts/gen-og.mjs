@@ -379,7 +379,7 @@ async function main() {
       kind: 'home',
       title: 'Gökhan Turhan',
       description:
-        'Full-stack builder—one person, a fleet of agents. aligning incentives ~ self recursive wetware prologue',
+        'Full-stack builder working with a fleet of agents on funding mechanisms, agent communication, and compute.',
       kicker: 'Full-stack builder  ·  Journal  ·  Products',
       footer: 'gokhanturhan.com',
       meta: 'Journal  ·  Products  ·  CV',

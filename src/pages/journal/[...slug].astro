@@ -10,6 +10,7 @@ import { formatDate, humanizeKebab, plainPostTitle } from '@/lib/utils'
 import { personRef } from '@/lib/person'
 import { datesDiffer, journalFilePath, modifiedDate } from '@/lib/post-dates'
 import { socialImage } from '@/lib/cdn-image'
+import { localImageSize } from '@/lib/image-size'
 
 
 export async function getStaticPaths() {
@@ -82,6 +83,7 @@ const showToc = tocHeadings.length >= 2
 const _norm = (t = '') => t.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`>#]/g, '').replace(/[“”"‘’']/g, '').replace(/\s+/g, ' ').trim();
 const _desc = _norm(post.data.description || '');
 const showLede = !!_desc && !_norm(post.body || '').startsWith(_desc.slice(0, 80));
+const heroSize = post.data.heroImage ? localImageSize(post.data.heroImage) : undefined
 ---
 
 <BaseLayout
@@ -130,13 +132,12 @@ const showLede = !!_desc && !_norm(post.body || '').startsWith(_desc.slice(0, 80
             src={post.data.heroImage}
             alt={post.data.heroImageAlt || plainPostTitle(post.data.title)}
             class="w-full mb-8"
+            width={heroSize?.width}
+            height={heroSize?.height}
             loading="eager"
             fetchpriority="high"
           />
         )}
-
-        <!-- (b) mono uppercase eyebrow -->
-        <div class="eyebrow">JOURNAL · {docDate} · GÖKHAN TURHAN</div>
 
         <!-- (c) big bold H1 -->
         <PostTitle title={post.data.title} as="h1" class="dispatch-title" />

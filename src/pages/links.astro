@@ -364,24 +364,23 @@ const linkCount = sections.reduce((n, s) => n + s.groups.reduce((m, g) => m + g.
   details.lk-net.fold > summary.lk-sum::marker { display: none; content: none; }
   details.lk-sec.fold > summary.lk-sum::before,
   details.lk-net.fold > summary.lk-sum::before {
-    content: "▸";
+    content: "";
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.1em;
-    height: 1.05rem;
+    width: 0.85rem;
+    height: 0.85rem;
     flex: none;
     padding: 0;
-    color: var(--mark);
-    font-family: var(--sans);
-    font-weight: 400;
-    font-size: 1.05rem;
-    line-height: 1;
-    letter-spacing: 0;
-    text-transform: none;
+    background: var(--mark);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   }
   details.lk-sec.fold[open] > summary.lk-sum::before,
-  details.lk-net.fold[open] > summary.lk-sum::before { content: "▾"; }
+  details.lk-net.fold[open] > summary.lk-sum::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
   details.lk-sec.fold > summary.lk-sum b,
   details.lk-net.fold > summary.lk-sum b {
     background: transparent;

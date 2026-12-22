@@ -417,9 +417,10 @@ body.register .reg-channels a, body.register .reg-fine a { color: var(--link); }
 body.register .reg-id h1 a, body.register .reg-id h1 a:visited { color: var(--ink); text-decoration: none; }
 body.register .reg-id h1 a:hover { color: var(--link); }
 .es { padding: 0 0 2rem; }
-.es .lead { font-size: 1.05rem; line-height: 1.5; color: var(--dim); }
-body.register #reg-menu::before { content: "\2630"; color: currentColor; width: auto; margin-right: 0.15rem; }
-body.register #reg-menu[aria-expanded="true"]::before { content: "\2715"; color: currentColor; }
+.es .lead { font-size: var(--step-body, 1.125rem); line-height: 1.5; color: var(--dim); }
+.es .prose.file > h2:first-child { display: none; }
+body.register #reg-menu::before,
+body.register #reg-menu[aria-expanded="true"]::before { content: none; display: none; }
 /* Page-action buttons (coins and product files) */
 .es .pacts a.btn, body.register main .es .pacts a.btn { border: 1px solid var(--link); background: var(--link); color: var(--paper); border-radius: var(--radius-s); font: 1rem/1 var(--read); letter-spacing: 0; min-height: 2.75rem; }
 .es .pacts a.btn:hover { background: transparent; color: var(--link); }
@@ -503,3 +504,221 @@ html { font-size: 16px; }
 .es h2.sec, body.register main h2.sec { border: 0 !important; padding-bottom: 0; text-transform: none !important; letter-spacing: 0 !important; font-size: 1.25rem !important; font-weight: 600 !important; }
 body.register main h2.pf-t { font-size: 1.25rem !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; border: 0 !important; }
 :is(h1,h2,h3,h4,h5,h6) a.anchor-link { font-weight: inherit !important; font-family: inherit !important; font-size: inherit !important; }
+
+/* ---- Audit pass: stable nav, tap targets, type scale, lightbox, headings ---- */
+:root {
+  --step-meta: 0.875rem;
+  --step-ui: 1rem;
+  --step-body: 1.125rem;
+  --step-title: 1.25rem;
+  --step-display: 1.5rem;
+}
+
+body.is-home .nav-wrap .home { display: none; }
+
+.reg-id h1,
+.reg-id .reg-name {
+  font-family: var(--read);
+  font-size: var(--step-title);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.2;
+  margin: 0;
+}
+.reg-id .reg-name a,
+.reg-id .reg-name a:visited { color: var(--ink); text-decoration: none; }
+.reg-id .reg-name a:hover { color: var(--link); }
+body.is-home .reg-id h1 { font-size: var(--step-display); }
+body.register .reg-id h1 { font-size: var(--step-title); }
+body.register.is-home .reg-id h1,
+body.home .reg-id h1 { font-size: var(--step-display); }
+
+body.register main .cx-h h2,
+.reg-foot .cx-h h2 {
+  margin: 0 !important;
+  padding: 0.6rem 0 0.6rem 1rem;
+  font-family: var(--read) !important;
+  font-size: var(--step-ui) !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--ink) !important;
+}
+.reg-foot .cx-h h2 { padding-left: 0; }
+
+body.register main h1,
+body.register .dispatch-title,
+body.register .prose :where(h1) { font-size: var(--step-display) !important; }
+body.register main h2,
+body.register .prose :where(h2),
+body.register .dispatch-prose h2 { font-size: var(--step-title) !important; }
+body.register .prose :where(h3),
+body.register .dispatch-prose h3 { font-size: 1.125rem !important; }
+body.register .prose :where(h4),
+body.register .dispatch-prose h4 { font-size: var(--step-ui) !important; }
+
+.nav-wrap .home,
+.nav-wrap .reg-bar nav a,
+body.register .reg-theme,
+body.register .reg-menu,
+.reg-role, .reg-doc,
+.cx-h, .cx-h span, .cx-h em,
+.cx-r, .cx-r > :first-child, .cx-r i,
+body.register .reg-foot .cx-r,
+body.register .reg-foot .cx.foot .cx-r > :last-child,
+a.file .ttl, a.reg .name,
+body.register main a.more, .more,
+.findrow label {
+  font-size: var(--step-ui);
+}
+a.file .dt, a.reg .where, .yr,
+body.register .docstrip,
+body.register .eyebrow,
+body.register .dispatch-tags,
+body.register .contents-label,
+body.register .kicker,
+.reg-doc { font-size: var(--step-meta) !important; }
+
+body.register .sheet-copy,
+body.register .sheet-copy p,
+body.register .prose :where(p, li),
+body.register .dispatch-prose p,
+body.register .dispatch-prose li { font-size: var(--step-body); }
+
+@media (max-width: 680px) {
+  body.register .es .prose.sheet-copy,
+  body.register .es .prose.sheet-copy p { font-size: 1.03125rem; }
+}
+
+body.register .prose :where(strong a, b a),
+body.register .dispatch-prose :where(strong a, b a),
+body.register main :where(strong a, b a) {
+  font-weight: inherit;
+}
+
+a.file .ttl,
+a.reg .name,
+.es .cx-r a.nm {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+a.file:hover .ttl,
+a.reg:hover .name { color: var(--link); }
+
+.es.catalog .cx-r { grid-template-columns: minmax(14.5rem, 16.5rem) 1fr; }
+.es.catalog .cx-r > :first-child,
+.es.catalog .cx-r > :first-child a,
+.es.catalog .catalog-url {
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: manual;
+}
+@media (max-width: 760px) {
+  .es.catalog .cx-r { grid-template-columns: 1fr; }
+}
+
+body.register .reg-foot .cx-r a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  padding: 0.2rem 0.15rem;
+  white-space: nowrap;
+}
+body.register .reg-foot .reg-channels,
+body.register .reg-foot .reg-fine {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0;
+  line-height: 1.4;
+}
+body.register .reg-foot .reg-dot { padding: 0 0.2rem; }
+@media (max-width: 680px) {
+  body.register .reg-foot .cx-r a {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0.45rem 0.35rem;
+  }
+}
+
+.findrow label {
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lightbox-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  color: inherit;
+}
+.lightbox-trigger img { display: block; width: 100%; height: auto; }
+.lightbox[hidden] { display: none !important; }
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  cursor: zoom-out;
+  overflow: auto;
+  padding: 3.5rem 1rem 1rem;
+}
+.lightbox img {
+  max-width: 95%;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  border: 1px solid var(--line);
+  cursor: zoom-out;
+}
+.lightbox-close {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--link);
+  border-radius: var(--radius-m);
+  background: var(--paper);
+  color: var(--link);
+  cursor: pointer;
+}
+body.lightbox-open { overflow: hidden; }
+
+body.register .hcoll::before,
+details.cx.fold > summary.cx-h::before,
+body.register main details > summary::before {
+  background: var(--link);
+}
+
+@media (max-width: 1023px) {
+  .nav-wrap .reg-bar.is-open nav a.nav-note { flex-direction: row; align-items: center; min-height: 2.75rem; }
+  .nav-wrap .reg-bar.is-open .nav-pop { display: none; }
+}

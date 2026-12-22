@@ -15,6 +15,16 @@ import { cdnImage, cdnSrcset, isCdnManaged } from './src/lib/cdn-image.ts';
  * srcset with on-the-fly resizing and format negotiation. SVGs, favicons and
  * external URLs pass through untouched; repo files remain the source of truth.
  */
+/** Journal and project bodies sometimes start with `# Title`. The page chrome
+ *  already supplies the single document h1, so content h1s become h2s. */
+function rehypeDemoteContentH1() {
+  return (tree) => {
+    visit(tree, 'element', (node) => {
+      if (node.tagName === 'h1') node.tagName = 'h2';
+    });
+  };
+}
+
 function rehypeCdnImages() {
   return (tree) => {
     visit(tree, 'element', (node) => {
@@ -134,7 +144,7 @@ export default defineConfig({
     // this config, which drops functions. A change to a rehype plugin alone therefore
     // reuses stale rendered posts from the Cloudflare Pages build cache. Bump this
     // whenever rehypeCdnImages (or another Markdown plugin) changes.
-    remarkRehype: { contentCacheBust: 'raw-html-cdn-images-1' },
+    remarkRehype: { contentCacheBust: 'raw-html-cdn-images-2-demote-h1' },
     shikiConfig: {
       // House code register — no color literals in the emitted HTML. The
       // css-variables theme makes the highlighter emit var(--astro-code-*)
@@ -146,6 +156,7 @@ export default defineConfig({
     },
     processor: unified({
       rehypePlugins: [
+        rehypeDemoteContentH1,
         rehypeCdnImages,
         rehypeTableWrap,
         rehypeSlug,

@@ -21,7 +21,7 @@ import {
 <div class="cv-sheet">
   <div class="page">
     <div class="head">
-      <h1>{cvMeta.name}</h1>
+      <p class="name">{cvMeta.name}</p>
       <p class="title">{cvMeta.title}</p>
       <p class="tagline">{cvMeta.tagline}</p>
     </div>
@@ -148,9 +148,10 @@ import {
   }
   .cv-sheet .page { width: 210mm; padding: 9mm 11mm; }
 
-  .cv-sheet .head h1 {
+  .cv-sheet .head .name {
     margin: 0;
     font-size: 17pt;
+    font-weight: 700;
     letter-spacing: -0.01em;
     line-height: 1.05;
   }
