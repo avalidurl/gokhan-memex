@@ -28,7 +28,7 @@ export const guides: Guide[] = [
     slug: 'read-the-site', quad: 'tutorials', title: 'Read the site in ten minutes',
     lead: 'A first walk through the site, in the order most people find useful.',
     steps: [
-      'Open the <a href="/">home page</a>. It is a register: one boxed section each for products, new work and the latest journal posts. Every name in a box opens that item’s own page; CV, Journal, Publishing, Raises and Agents each have their own page in the top bar.',
+      'Open the <a href="/">home page</a>. It is a register: one boxed section each for products, new work and the latest journal posts. Every name in a box opens that item’s own page; CV, Blog, Publishing, Raises and Agents each have their own page in the top bar.',
       'Go to <a href="/products/">Products</a>. The five main products come first: <a href="/ubu/">UBU</a>, <a href="/ishtar/">Ishtar</a>, <a href="/curb/">CURB</a>, <a href="/reclaim/">Reclaim</a> and <a href="/plaintext/">plaintext</a>. Product families follow, and hobby projects come last.',
       'Open <a href="/ubu/">UBU</a>. Open the File strip under the title to see its address, its former address (plain text), its models and datasets. The <a href="/ubu/reader/">Bureau Reader</a> is linked under Read, and the whole book downloads from the reader page as one PDF or EPUB.',
       'Click a tag chip, for example <a href="/archive/tags/agents/">agents</a>. A tag page gathers projects and products, journal posts, tools and APIs that share it.',
