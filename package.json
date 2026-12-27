@@ -44,9 +44,13 @@
   },
   "overrides": {
     "glob": "14.0.6",
-    "minimatch": "11.0.9",
+    "minimatch": "11.0.28",
     "mdast-util-to-hast": "13.2.2",
     "postcss-selector-parser": "6.1.5",
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    },
     "anymatch": {
       "picomatch": "2.3.2"
     },
